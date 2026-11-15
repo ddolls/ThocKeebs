@@ -410,7 +410,9 @@
       en: 'Configure your switch count, Krytox lube package, and keyboard modding options. Estimated cost and turnaround time calculated in real-time.',
       id: 'Tentukan jumlah switch, paket pelumas Krytox, dan opsi modifikasi keyboard Anda. Estimasi biaya serta turnaround time terhitung otomatis secara realtime.'
     },
-    'order.batch.badge': { en: '• BATCH #14 • PRE-ORDER OPEN', id: '• BATCH #14 • PRE-ORDER OPEN' },
+    'order.batch.badge': { en: 'PRE-ORDER OPEN', id: 'PRE-ORDER OPEN' },
+    'order.batch.orderlabel': { en: 'ORDER', id: 'ORDER' },
+    'order.batch.status': { en: 'PRE-ORDER OPEN', id: 'PRE-ORDER OPEN' },
     'order.step1.title': { en: 'Keyboard Switch Count', id: 'Jumlah Switch Keyboard' },
     'order.step1.desc': { en: 'Choose your keyboard layout preset or adjust the switch count slider below.', id: 'Pilih preset layout keyboard Anda atau atur slider jumlah switch di bawah ini.' },
     'order.step1.sliderlabel': { en: 'Switch Count:', id: 'Jumlah Switch:' },

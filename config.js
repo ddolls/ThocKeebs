@@ -26,9 +26,11 @@ const THOC_CONFIG = {
   
   expeditionSupported: ["JNE", "J&T", "SiCepat", "GoSend (Sameday/Instant)", "GrabExpress", "Paxel"],
   
-  // Status Pre-Order Batch
+  // Prefix Nomor Order Unik Pelanggan
+  orderPrefix: "TK-",
+  
+  // Status Pre-Order Studio
   batchInfo: {
-    batchNumber: "Batch #14",
     statusBadge: "PRE-ORDER TERBUKA",
     slotsRemaining: 6,
     totalSlots: 10,

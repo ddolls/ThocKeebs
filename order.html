@@ -2275,7 +2275,10 @@ html.light-theme .lang-dropdown-menu {
             <div class="summary-top-head">
               <div class="summary-batch-pill">
                 <span class="summary-batch-dot"></span>
-                <span data-i18n="order.batch.badge">• BATCH #14 • PRE-ORDER OPEN</span>
+                <span data-i18n="order.batch.orderlabel">ORDER</span>
+                <span id="order-id-code">#TK-8492</span>
+                <span>•</span>
+                <span data-i18n="order.batch.status">PRE-ORDER OPEN</span>
               </div>
               <h3 class="summary-title" data-i18n="order.summary.title">Ringkasan Pesanan</h3>
             </div>
@@ -2505,6 +2508,28 @@ html.light-theme .lang-dropdown-menu {
 
   <script id="thockeebs-calculator-engine">
   (function() {
+    function generateOrderId() {
+      var rand = Math.floor(1000 + Math.random() * 9000);
+      var prefix = (window.THOC_CONFIG && window.THOC_CONFIG.orderPrefix) ? window.THOC_CONFIG.orderPrefix : 'TK-';
+      return '#' + prefix + rand;
+    }
+
+    var orderId = '';
+    try {
+      orderId = sessionStorage.getItem('thockeebs_order_id');
+      if (!orderId) {
+        orderId = generateOrderId();
+        sessionStorage.setItem('thockeebs_order_id', orderId);
+      }
+    } catch (e) {
+      orderId = generateOrderId();
+    }
+
+    var orderIdEl = document.getElementById('order-id-code');
+    if (orderIdEl) {
+      orderIdEl.textContent = orderId;
+    }
+
     var prices = {
       switchLubeStandard: 2000,
       stabsPlateMount: 35000,
@@ -2744,7 +2769,8 @@ html.light-theme .lang-dropdown-menu {
         var orderData = calculate();
 
         var waLines = [
-          "Halo ThocKeebs, saya ingin booking slot pre-order layanan tuning keyboard:\n",
+          "Halo ThocKeebs, saya ingin booking slot pre-order layanan tuning keyboard [" + orderId + "]:\n",
+          "• No. Order: " + orderId,
           "• Nama: " + name,
           "• WhatsApp: " + phone,
           "• Keyboard: " + (keyboardModel || "-"),
