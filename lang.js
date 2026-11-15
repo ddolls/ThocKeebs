@@ -423,7 +423,6 @@
     'order.step3.title': { en: 'Lube Formula Selection', id: 'Pilihan Formula Lube' },
     'order.step3.desc': { en: 'Choose your preferred acoustic profile and keypress feel.', id: 'Pilih karakter akustik dan feel ketukan yang Anda inginkan.' },
     'order.step3.opt1': { en: 'Krytox GPL 205g0 (Recommended — Deep Acoustic Thock)', id: 'Krytox GPL 205g0 (Rekomendasi — Deep Acoustic Thock)' },
-    'order.step3.opt2': { en: 'Krytox GPL 205g0 Full (Stem, Housing & Spring)', id: 'Krytox GPL 205g0 Full (Stem, Housing & Spring)' },
 
     'order.step4.title': { en: 'Keyboard Stabilizer Tuning', id: 'Tuning Stabilizer Keyboard' },
     'order.step4.desc': { en: 'Precision wire balancing on ceramic surface, clipping, and rattle-free dampening.', id: 'Wire balancing presisi di atas ceramic surface, clipping, dan rattle-free dampening.' },

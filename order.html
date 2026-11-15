@@ -583,6 +583,72 @@ html.light-theme .lang-opt-btn.active {
     body.light-theme .order-slider-val {
       color: #252526 !important;
     }
+    .order-switch-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 3px 8px;
+      transition: all 0.2s ease;
+      cursor: text;
+    }
+    .order-switch-input-wrap:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.11);
+    }
+    .order-switch-input-wrap:focus-within {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+    }
+    body.light-theme .order-switch-input-wrap {
+      background: #f4f4f5;
+      border-color: rgba(0, 0, 0, 0.15);
+    }
+    body.light-theme .order-switch-input-wrap:hover {
+      border-color: rgba(0, 0, 0, 0.3);
+      background: #ececed;
+    }
+    body.light-theme .order-switch-input-wrap:focus-within {
+      border-color: #252526;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    }
+    .order-switch-number-input {
+      width: 42px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: right;
+      padding: 0;
+      margin: 0;
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    .order-switch-number-input::-webkit-outer-spin-button,
+    .order-switch-number-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    body.light-theme .order-switch-number-input {
+      color: #252526 !important;
+    }
+    .order-switch-unit {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.7);
+      user-select: none;
+    }
+    body.light-theme .order-switch-unit {
+      color: rgba(0, 0, 0, 0.6) !important;
+    }
     .order-range-input {
       width: 100%;
       height: 6px;
@@ -2033,7 +2099,10 @@ html.light-theme .lang-dropdown-menu {
             <div class="order-slider-wrap">
               <div class="order-slider-meta">
                 <span class="order-slider-label" data-i18n="order.step1.sliderlabel">Jumlah Switch:</span>
-                <span class="order-slider-val" id="switch-count-display">68 Switch</span>
+                <div class="order-switch-input-wrap" title="Ketik manual atau geser slider">
+                  <input type="number" id="switch-count-input" class="order-switch-number-input" min="1" max="500" value="68" inputmode="numeric" pattern="[0-9]*" aria-label="Jumlah Switch">
+                  <span class="order-switch-unit">Switch</span>
+                </div>
               </div>
               <input type="range" id="switch-slider" min="20" max="120" value="68" step="1" class="order-range-input">
               <div class="order-slider-ticks">
@@ -2082,7 +2151,6 @@ html.light-theme .lang-dropdown-menu {
 
             <select id="lube-type-select" class="order-custom-select">
               <option value="Krytox GPL 205g0 (Rekomendasi — Deep Acoustic Thock)" data-i18n="order.step3.opt1">Krytox GPL 205g0 (Rekomendasi — Deep Acoustic Thock)</option>
-              <option value="Krytox GPL 205g0 Full (Stem, Housing &amp; Spring)" data-i18n="order.step3.opt2">Krytox GPL 205g0 Full (Stem, Housing &amp; Spring)</option>
             </select>
           </div>
 
@@ -2429,6 +2497,7 @@ html.light-theme .lang-dropdown-menu {
     var holeeModActive = true;
 
     var slider = document.getElementById('switch-slider');
+    var countInput = document.getElementById('switch-count-input');
     var countDisplay = document.getElementById('switch-count-display');
     var presetButtons = document.querySelectorAll('[data-preset-count]');
     var packageCards = document.querySelectorAll('[data-package-card]');
@@ -2473,6 +2542,7 @@ html.light-theme .lang-dropdown-menu {
       var grandTotal = switchTotal + stabsPrice + addonsTotal;
       var etaString = switchCount <= 100 ? (isEn ? "0.5 – 1 Day" : "0.5 – 1 Hari") : (isEn ? "1 – 2 Business Days" : "1 – 2 Hari Kerja");
 
+      if (countInput && document.activeElement !== countInput) countInput.value = switchCount;
       if (countDisplay) countDisplay.textContent = switchCount + " Switch";
       if (summarySwitchCount) summarySwitchCount.textContent = switchCount + " Switch (" + packageName + ")";
       if (summarySwitchRate) summarySwitchRate.textContent = "@ Rp " + ratePerSwitch.toLocaleString('id-ID');
@@ -2534,11 +2604,65 @@ html.light-theme .lang-dropdown-menu {
     if (slider) {
       function onSliderChange(e) {
         switchCount = parseInt(e.target.value, 10);
+        if (countInput) countInput.value = switchCount;
         syncPresetButtons(switchCount);
         calculate();
       }
       slider.addEventListener('input', onSliderChange);
       slider.addEventListener('change', onSliderChange);
+    }
+
+    if (countInput) {
+      function handleCountInput() {
+        var raw = countInput.value.trim();
+        if (raw === '') return;
+        var val = parseInt(raw, 10);
+        if (!isNaN(val) && val > 0) {
+          switchCount = val;
+          if (slider) {
+            var min = parseInt(slider.min, 10) || 20;
+            var max = parseInt(slider.max, 10) || 120;
+            slider.value = Math.min(Math.max(val, min), max);
+          }
+          syncPresetButtons(switchCount);
+          calculate();
+        }
+      }
+
+      countInput.addEventListener('input', handleCountInput);
+
+      countInput.addEventListener('blur', function() {
+        var val = parseInt(countInput.value, 10);
+        if (isNaN(val) || val <= 0) {
+          switchCount = slider ? (parseInt(slider.value, 10) || 68) : 68;
+        } else {
+          switchCount = val;
+        }
+        countInput.value = switchCount;
+        if (slider) {
+          var min = parseInt(slider.min, 10) || 20;
+          var max = parseInt(slider.max, 10) || 120;
+          slider.value = Math.min(Math.max(switchCount, min), max);
+        }
+        syncPresetButtons(switchCount);
+        calculate();
+      });
+
+      countInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          countInput.blur();
+        }
+      });
+
+      var countInputWrap = document.querySelector('.order-switch-input-wrap');
+      if (countInputWrap) {
+        countInputWrap.addEventListener('click', function(e) {
+          if (e.target !== countInput) {
+            countInput.focus();
+            countInput.select();
+          }
+        });
+      }
     }
 
     presetButtons.forEach(function(btn) {
@@ -2547,6 +2671,7 @@ html.light-theme .lang-dropdown-menu {
         btn.classList.add('active');
         switchCount = parseInt(btn.getAttribute('data-preset-count'), 10);
         if (slider) slider.value = switchCount;
+        if (countInput) countInput.value = switchCount;
         calculate();
       });
     });
