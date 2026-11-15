@@ -85,6 +85,19 @@
       location = "Bandung, Indonesia";
     }
 
+    const isId = (localStorage.getItem("thockeebs-lang") || "en") === "id";
+    if (date) {
+      if (isId) {
+        MONTH_NAMES.forEach((enM, idx) => {
+          date = date.replace(new RegExp('\\b' + enM + '\\b', 'i'), MONTH_NAMES_ID[idx]);
+        });
+      } else {
+        MONTH_NAMES_ID.forEach((idM, idx) => {
+          date = date.replace(new RegExp('\\b' + idM + '\\b', 'i'), MONTH_NAMES[idx]);
+        });
+      }
+    }
+
     return { date: date || "November 2026", location: location || "Bandung, Indonesia" };
   }
 

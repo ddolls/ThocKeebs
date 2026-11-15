@@ -2115,7 +2115,7 @@ html.light-theme .lang-dropdown-menu {
                 <span class="order-slider-label" data-i18n="order.step1.sliderlabel">Jumlah Switch:</span>
                 <div class="order-switch-input-wrap" title="Ketik manual atau geser slider">
                   <input type="number" id="switch-count-input" class="order-switch-number-input" min="1" max="500" value="68" inputmode="numeric" pattern="[0-9]*" aria-label="Jumlah Switch">
-                  <span class="order-switch-unit">Switch</span>
+                  <span class="order-switch-unit" id="order-switch-unit-label" data-i18n="order.step1.unit">Switch</span>
                 </div>
               </div>
               <input type="range" id="switch-slider" min="20" max="120" value="68" step="1" class="order-range-input">
@@ -2184,8 +2184,8 @@ html.light-theme .lang-dropdown-menu {
                   <span class="order-choice-tag">FULLSET</span>
                   <span class="order-choice-price">Rp 35.000</span>
                 </div>
-                <h4 class="order-choice-title">Plate-Mount Stabs</h4>
-                <p class="order-choice-desc">1 Board Fullset (Wire balancing, stem clipping, housing lube Krytox 205g0 + XHT-BDZ wire).</p>
+                <h4 class="order-choice-title" data-i18n="order.step4.plate.title">Plate-Mount Stabs</h4>
+                <p class="order-choice-desc" data-i18n="order.step4.plate.desc">1 Board Fullset (Wire balancing, stem clipping, housing lube Krytox 205g0 + XHT-BDZ wire).</p>
               </div>
 
               <div class="order-choice-card" data-stabs-card="none">
@@ -2296,7 +2296,7 @@ html.light-theme .lang-dropdown-menu {
               <!-- Stabilizer tuning line -->
               <div class="summary-line">
                 <div class="summary-line-left">
-                  <span class="summary-line-name">Tuning Stabilizer</span>
+                  <span class="summary-line-name" data-i18n="order.summary.stabs">Tuning Stabilizer</span>
                   <span class="summary-line-meta" id="sum-stabs-detail">Fullset Plate-Mount</span>
                 </div>
                 <span class="summary-line-val" id="sum-stabs-total">Rp 35.000</span>
@@ -2305,7 +2305,7 @@ html.light-theme .lang-dropdown-menu {
               <!-- Add-ons line -->
               <div class="summary-line" id="sum-addons-row">
                 <div class="summary-line-left">
-                  <span class="summary-line-name">Extra Modding</span>
+                  <span class="summary-line-name" data-i18n="order.summary.addons">Extra Modding</span>
                   <span class="summary-line-meta" id="sum-addons-detail">Holee Mod Anti-Rattle</span>
                 </div>
                 <span class="summary-line-val" id="sum-addons-total">Rp 10.000</span>
@@ -2329,7 +2329,7 @@ html.light-theme .lang-dropdown-menu {
             </div>
 
             <!-- Turnaround Badge -->
-            <div class="summary-turnaround-box" id="eta-detail-text">
+            <div class="summary-turnaround-box" id="eta-detail-text" data-i18n="order.summary.etaStandard">
               Switch dibawah 100 pcs selesai teliti dalam <strong>0.5 – 1 Hari</strong> sesuai katalog ThocKeebs.
             </div>
 
@@ -2504,6 +2504,7 @@ html.light-theme .lang-dropdown-menu {
 
   <!-- ORDER CALCULATOR LOGIC & THEME ENGINE -->
   <script src="config.js"></script>
+  <script src="lang.js"></script>
   <script src="theme.js"></script>
 
   <script id="thockeebs-calculator-engine">
@@ -2568,6 +2569,7 @@ html.light-theme .lang-dropdown-menu {
       var isEn = currentLang === "en";
       var packageName = isEn ? "Standard Lube" : "Lube Standar";
       var switchTotal = switchCount * ratePerSwitch;
+      var switchUnit = isEn ? (switchCount === 1 ? "Switch" : "Switches") : "Switch";
 
       var stabsPrice = 0;
       var stabsName = isEn ? "No Stabilizer Tuning" : "Tanpa Tuning Stabilizer";
@@ -2581,7 +2583,7 @@ html.light-theme .lang-dropdown-menu {
       if (selectedStabs !== 'none') {
         if (holeeModActive) {
           addonsTotal += prices.holeeModAddon;
-          addonNames.push("Holee Mod Anti-Rattle");
+          addonNames.push(isEn ? "Fullset Anti-Rattle Holee Mod" : "Holee Mod Anti-Rattle");
         }
       }
 
@@ -2589,8 +2591,11 @@ html.light-theme .lang-dropdown-menu {
       var etaString = switchCount <= 100 ? (isEn ? "0.5 – 1 Day" : "0.5 – 1 Hari") : (isEn ? "1 – 2 Business Days" : "1 – 2 Hari Kerja");
 
       if (countInput && document.activeElement !== countInput) countInput.value = switchCount;
-      if (countDisplay) countDisplay.textContent = switchCount + " Switch";
-      if (summarySwitchCount) summarySwitchCount.textContent = switchCount + " Switch (" + packageName + ")";
+      if (countDisplay) countDisplay.textContent = switchCount + " " + switchUnit;
+      var unitLabelEl = document.getElementById('order-switch-unit-label');
+      if (unitLabelEl) unitLabelEl.textContent = switchUnit;
+
+      if (summarySwitchCount) summarySwitchCount.textContent = switchCount + " " + switchUnit + " (" + packageName + ")";
       if (summarySwitchRate) summarySwitchRate.textContent = "@ Rp " + ratePerSwitch.toLocaleString('id-ID');
       if (summarySwitchTotal) summarySwitchTotal.textContent = "Rp " + switchTotal.toLocaleString('id-ID');
 
@@ -2622,6 +2627,7 @@ html.light-theme .lang-dropdown-menu {
 
       return {
         switchCount: switchCount,
+        switchUnit: switchUnit,
         packageName: packageName,
         ratePerSwitch: ratePerSwitch,
         switchTotal: switchTotal,
@@ -2632,7 +2638,8 @@ html.light-theme .lang-dropdown-menu {
         addonNames: addonNames,
         addonsTotal: addonsTotal,
         grandTotal: grandTotal,
-        etaString: etaString
+        etaString: etaString,
+        isEn: isEn
       };
     }
 
@@ -2768,7 +2775,23 @@ html.light-theme .lang-dropdown-menu {
 
         var orderData = calculate();
 
-        var waLines = [
+        var isEn = orderData.isEn;
+        var waLines = isEn ? [
+          "Hello ThocKeebs, I would like to book a pre-order slot for keyboard tuning services [" + orderId + "]:\n",
+          "• Order ID: " + orderId,
+          "• Name: " + name,
+          "• WhatsApp: " + phone,
+          "• Keyboard: " + (keyboardModel || "-"),
+          "• Switch: " + switchModel + " (" + orderData.switchCount + " pcs)",
+          "• Lube Package: " + orderData.packageName + " (@ Rp " + orderData.ratePerSwitch.toLocaleString('id-ID') + ")",
+          "• Lube Formula: " + orderData.selectedLubeType,
+          "• Stabilizer Tuning: " + orderData.stabsName + " (Rp " + orderData.stabsPrice.toLocaleString('id-ID') + ")",
+          (orderData.addonNames.length ? ("• Extra Mods: " + orderData.addonNames.join(', ') + " (Rp " + orderData.addonsTotal.toLocaleString('id-ID') + ")") : ""),
+          "• Notes: " + (notes || "-"),
+          "• Return Shipping Address: " + (returnAddress || "-"),
+          "\n💰 ESTIMATED TOTAL: Rp " + orderData.grandTotal.toLocaleString('id-ID'),
+          "Turnaround: " + orderData.etaString
+        ] : [
           "Halo ThocKeebs, saya ingin booking slot pre-order layanan tuning keyboard [" + orderId + "]:\n",
           "• No. Order: " + orderId,
           "• Nama: " + name,
@@ -2796,15 +2819,20 @@ html.light-theme .lang-dropdown-menu {
     });
 
     window.copyWorkshopAddress = function() {
+      var isEn = (window.ThocLang && window.ThocLang.get) ? (window.ThocLang.get() === 'en') : false;
       var addr = (window.THOC_CONFIG && window.THOC_CONFIG.shippingAddress) ? window.THOC_CONFIG.shippingAddress : {
         receiverName: "ThocKeebs Studio (Admin Lube)",
         phone: "0857-2233-3327",
         fullAddress: "Komplek Panghegar, Jl. Padepokan Raya No.B. No. 09 RT. 06/09, Cipadung Kulon, Kec. Panyileukan, Kota Bandung, Jawa Barat 40614",
         benchmarkNotes: "Masuk Gang, samping pesantren rumah prestasi / As-Salam"
       };
-      var textToCopy = "Penerima: " + addr.receiverName + " (" + addr.phone + ")\n" +
-                       "Alamat: " + addr.fullAddress + "\n" +
-                       "Patokan: " + addr.benchmarkNotes;
+      var textToCopy = isEn
+        ? "Recipient: " + addr.receiverName + " (" + addr.phone + ")\n" +
+          "Address: " + addr.fullAddress + "\n" +
+          "Landmark: " + addr.benchmarkNotes
+        : "Penerima: " + addr.receiverName + " (" + addr.phone + ")\n" +
+          "Alamat: " + addr.fullAddress + "\n" +
+          "Patokan: " + addr.benchmarkNotes;
 
       function onCopiedSuccess() {
         var btn = document.getElementById('copy-address-btn');
@@ -2849,7 +2877,6 @@ html.light-theme .lang-dropdown-menu {
     calculate();
   })();
   </script>
-  <script src="lang.js"></script>
   <script src="drivers.js"></script>
 </body>
 </html>

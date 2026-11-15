@@ -260,7 +260,7 @@
       id: '<strong>Tombol Standar 1u:</strong> Ukuran dasar bujur sangkar untuk tombol huruf (A-Z), angka, dan baris Function atas.'
     },
     'anatomy.part5.box1_item2': {
-      en: '<strong>Modifier Multiples:</strong> Tab (1.5u), Caps Lock (1.75u), Backspace (2u), Enter (2.25u), Left Shift (2.25u), dan Right Shift (2.75u / 1.75u compact).',
+      en: '<strong>Modifier Multiples:</strong> Tab (1.5u), Caps Lock (1.75u), Backspace (2u), Enter (2.25u), Left Shift (2.25u), and Right Shift (2.75u / 1.75u compact).',
       id: '<strong>Ukuran Tombol Modifier:</strong> Tab (1.5u), Caps Lock (1.75u), Backspace (2u), Enter (2.25u), Left Shift (2.25u), dan Right Shift (2.75u / 1.75u).'
     },
     'anatomy.part5.box1_item3': {
@@ -417,6 +417,8 @@
     'order.step1.desc': { en: 'Choose your keyboard layout preset or adjust the switch count slider below.', id: 'Pilih preset layout keyboard Anda atau atur slider jumlah switch di bawah ini.' },
     'order.step1.sliderlabel': { en: 'Switch Count:', id: 'Jumlah Switch:' },
 
+    'order.step1.unit': { en: 'Switches', id: 'Switch' },
+
     'order.step2.title': { en: 'Select Switch Lube Package', id: 'Pilih Paket Lube Switch' },
     'order.step2.desc': { en: 'Every switch is meticulously disassembled, ultrasonically cleaned, and brush-lubricated with precision.', id: 'Setiap switch dibongkar teliti, dibersihkan ultrasonic, dan dilumasi presisi dengan kuas.' },
     'order.step2.pkgtitle': { en: 'Standard Lube', id: 'Lube Standar' },
@@ -428,6 +430,7 @@
 
     'order.step4.title': { en: 'Keyboard Stabilizer Tuning', id: 'Tuning Stabilizer Keyboard' },
     'order.step4.desc': { en: 'Precision wire balancing on ceramic surface, clipping, and rattle-free dampening.', id: 'Wire balancing presisi di atas ceramic surface, clipping, dan rattle-free dampening.' },
+    'order.step4.plate.title': { en: 'Plate-Mount Stabs', id: 'Plate-Mount Stabs' },
     'order.step4.plate.desc': { en: '1 Board Fullset (Wire balancing, stem clipping, housing lube Krytox 205g0 + XHT-BDZ wire).', id: '1 Board Fullset (Wire balancing, stem clipping, housing lube Krytox 205g0 + XHT-BDZ wire).' },
     'order.step4.none.title': { en: 'No Stabilizer Tuning', id: 'Tanpa Stabilizer' },
     'order.step4.none.desc': { en: 'Send loose switches only without keyboard board or stabilizers.', id: 'Hanya kirim switch lepasan tanpa board atau stabilizer keyboard.' },
@@ -453,6 +456,10 @@
     'order.ph.notes': { en: 'e.g. Deep thock acoustic profile and rattle-free spacebars', id: 'Contoh: Pengen acoustic profile deep thock dan spacebar empuk zero-rattle' },
     'order.ph.address': { en: 'Street name, District, City, Postal code', id: 'Nama Jalan, Kelurahan, Kecamatan, Kota, Kode Pos' },
     'order.summary.title': { en: 'Order Summary', id: 'Ringkasan Pesanan' },
+    'order.summary.stabs': { en: 'Stabilizer Tuning', id: 'Tuning Stabilizer' },
+    'order.summary.addons': { en: 'Extra Modding', id: 'Extra Modding' },
+    'order.summary.stabsNone': { en: 'No Stabilizer Tuning', id: 'Tanpa Tuning Stabilizer' },
+    'order.summary.addonsHolee': { en: 'Holee Mod Anti-Rattle', id: 'Holee Mod Anti-Rattle' },
     'order.summary.total': { en: 'ESTIMATED TOTAL', id: 'TOTAL ESTIMASI' },
     'order.summary.subtext': { en: 'The prices above do not include return shipping to the customer', id: 'Harga di atas belum termasuk dengan ongkos kirim balik ke customer' },
     'order.summary.shippingnote': { en: 'The prices above do not include return shipping to the customer', id: 'Harga di atas belum termasuk dengan ongkos kirim balik ke customer' },
