@@ -591,7 +591,7 @@ Saya ingin booking slot *PRE-ORDER JASA LUBE & TUNING*:
 • Tuning Stabilizer: *${orderData.stabsName}* (Rp ${orderData.stabsPrice.toLocaleString('id-ID')})
 ${orderData.addonNames.length > 0 ? `• Extra Mod: *${orderData.addonNames.join(', ')}* (Rp ${orderData.addonsTotal.toLocaleString('id-ID')})\n` : ''}• Estimasi Waktu: *${orderData.etaString}*
 
-💰 *TOTAL ESTIMASI:* *Rp ${orderData.grandTotal.toLocaleString('id-ID')}*
+💰 *TOTAL ESTIMASI:* *Rp ${orderData.grandTotal.toLocaleString('id-ID')}* (Belum termasuk ongkos kirim balik)
 
 📝 *Catatan Tambahan:*
 "${notes || 'Mohon dikerjakan rapi ya gan!'}"

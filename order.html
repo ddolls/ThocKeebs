@@ -2789,7 +2789,7 @@ html.light-theme .lang-dropdown-menu {
           (orderData.addonNames.length ? ("• Extra Mods: " + orderData.addonNames.join(', ') + " (Rp " + orderData.addonsTotal.toLocaleString('id-ID') + ")") : ""),
           "• Notes: " + (notes || "-"),
           "• Return Shipping Address: " + (returnAddress || "-"),
-          "\n💰 ESTIMATED TOTAL: Rp " + orderData.grandTotal.toLocaleString('id-ID'),
+          "\n💰 ESTIMATED TOTAL: Rp " + orderData.grandTotal.toLocaleString('id-ID') + " (Return shipping not included)",
           "Turnaround: " + orderData.etaString
         ] : [
           "Halo ThocKeebs, saya ingin booking slot pre-order layanan tuning keyboard [" + orderId + "]:\n",
@@ -2804,7 +2804,7 @@ html.light-theme .lang-dropdown-menu {
           (orderData.addonNames.length ? ("• Extra Mods: " + orderData.addonNames.join(', ') + " (Rp " + orderData.addonsTotal.toLocaleString('id-ID') + ")") : ""),
           "• Catatan: " + (notes || "-"),
           "• Alamat Pengiriman Balik: " + (returnAddress || "-"),
-          "\n💰 TOTAL ESTIMASI: Rp " + orderData.grandTotal.toLocaleString('id-ID'),
+          "\n💰 TOTAL ESTIMASI: Rp " + orderData.grandTotal.toLocaleString('id-ID') + " (Belum termasuk ongkos kirim balik)",
           "Turnaround: " + orderData.etaString
         ];
         var waMessage = waLines.filter(function(line) { return line !== ""; }).join("\n");
