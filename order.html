@@ -990,17 +990,19 @@ html.light-theme .lang-opt-btn.active {
       border-radius: 12px;
       padding: 16px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 10px;
       margin-bottom: 14px;
     }
     body.light-theme .summary-total-box {
       background: rgba(0, 0, 0, 0.03) !important;
       border-color: rgba(0, 0, 0, 0.06) !important;
     }
-    .summary-total-label-wrap {
+    .summary-total-main {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      align-items: baseline;
+      width: 100%;
     }
     .summary-total-label {
       font-size: 12px;
@@ -1008,12 +1010,6 @@ html.light-theme .lang-opt-btn.active {
       text-transform: uppercase;
       letter-spacing: 0.05em;
       opacity: 0.7;
-    }
-    .summary-total-subtext {
-      font-size: 11px;
-      color: inherit;
-      opacity: 0.55;
-      margin-top: 2px;
     }
     .summary-total-amount {
       font-family: 'IBM Plex Mono', monospace;
@@ -1023,6 +1019,24 @@ html.light-theme .lang-opt-btn.active {
     }
     body.light-theme .summary-total-amount {
       color: #252526 !important;
+    }
+    .summary-shipping-note {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .summary-shipping-note svg {
+      flex-shrink: 0;
+      opacity: 0.8;
+    }
+    body.light-theme .summary-shipping-note {
+      border-top-color: rgba(0, 0, 0, 0.08);
+      color: rgba(0, 0, 0, 0.6) !important;
     }
     .summary-turnaround-box {
       font-size: 12px;
@@ -2297,11 +2311,18 @@ html.light-theme .lang-dropdown-menu {
 
             <!-- Total Estimasi -->
             <div class="summary-total-box">
-              <div class="summary-total-label-wrap">
+              <div class="summary-total-main">
                 <span class="summary-total-label" data-i18n="order.summary.total">Total Estimasi</span>
-                <span class="summary-total-subtext" data-i18n="order.summary.subtext">Belum termasuk ongkir balik</span>
+                <div class="summary-total-amount" id="sum-grand-total">Rp 181.000</div>
               </div>
-              <div class="summary-total-amount" id="sum-grand-total">Rp 181.000</div>
+              <div class="summary-shipping-note">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span data-i18n="order.summary.subtext">Harga di atas belum termasuk dengan ongkos kirim balik ke customer</span>
+              </div>
             </div>
 
             <!-- Turnaround Badge -->

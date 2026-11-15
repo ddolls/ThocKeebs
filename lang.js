@@ -452,7 +452,8 @@
     'order.ph.address': { en: 'Street name, District, City, Postal code', id: 'Nama Jalan, Kelurahan, Kecamatan, Kota, Kode Pos' },
     'order.summary.title': { en: 'Order Summary', id: 'Ringkasan Pesanan' },
     'order.summary.total': { en: 'ESTIMATED TOTAL', id: 'TOTAL ESTIMASI' },
-    'order.summary.subtext': { en: 'Excludes return shipping', id: 'Belum termasuk ongkir balik' },
+    'order.summary.subtext': { en: 'The prices above do not include return shipping to the customer', id: 'Harga di atas belum termasuk dengan ongkos kirim balik ke customer' },
+    'order.summary.shippingnote': { en: 'The prices above do not include return shipping to the customer', id: 'Harga di atas belum termasuk dengan ongkos kirim balik ke customer' },
     'order.summary.etaStandard': {
       en: 'Switches under 100 pcs completed with precision in <strong>0.5 – 1 Day</strong> according to ThocKeebs catalog.',
       id: 'Switch dibawah 100 pcs selesai teliti dalam <strong>0.5 – 1 Hari</strong> sesuai katalog ThocKeebs.'
