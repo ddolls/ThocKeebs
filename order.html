@@ -2818,6 +2818,17 @@ html.light-theme .lang-dropdown-menu {
       calculate();
     });
 
+    // Sync workshop address elements from THOC_CONFIG
+    if (window.THOC_CONFIG && window.THOC_CONFIG.shippingAddress) {
+      var sAddr = window.THOC_CONFIG.shippingAddress;
+      var nameEl = document.querySelector('.workshop-addr-name');
+      var addrEl = document.querySelector('.workshop-addr-text');
+      var mapsLink = document.querySelector('.workshop-open-link');
+      if (nameEl && sAddr.receiverName) nameEl.textContent = sAddr.receiverName;
+      if (addrEl && sAddr.fullAddress) addrEl.textContent = sAddr.fullAddress;
+      if (mapsLink && (sAddr.mapsUrl || sAddr.mapsShareUrl)) mapsLink.href = sAddr.mapsUrl || sAddr.mapsShareUrl;
+    }
+
     window.copyWorkshopAddress = function() {
       var isEn = (window.ThocLang && window.ThocLang.get) ? (window.ThocLang.get() === 'en') : false;
       var addr = (window.THOC_CONFIG && window.THOC_CONFIG.shippingAddress) ? window.THOC_CONFIG.shippingAddress : {
