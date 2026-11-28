@@ -15,7 +15,7 @@ const THOC_CONFIG = {
   
   // Lokasi & Alamat Pengiriman Workshop (Tampil di bagian Alamat Kirim & Tombol Salin Label)
   shippingAddress: {
-    receiverName: "ThocKeebs Studio (Admin Lube)",
+    receiverName: "ThocKeebs Studio (Admin)",
     phone: "0857-2233-3327",
     city: "Kota Bandung, Jawa Barat",
     fullAddress: "Komplek Panghegar, Jl. Padepokan Raya No.B. No. 09 RT. 06/09, Cipadung Kulon, Kec. Panyileukan, Kota Bandung, Jawa Barat 40614",
