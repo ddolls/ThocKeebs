@@ -4,7 +4,7 @@
  * Keeps authentic mechanical keyboard terminology: Switch, Keycaps, Stabilizer, Lube, Modding, Thock, etc.
  */
 
-(function() {
+(function () {
   'use strict';
 
   var DICTIONARY = {
@@ -38,7 +38,7 @@
       id: 'Pembedahan arsitektur proporsi fisik keyboard, sistem sirkuit digital, isolasi getaran plat, balancing stabilizer, ergonomi ukuran keycap, dan dinamika aktuasi switch mekanikal.'
     },
 
-        // Quick Jump Filters
+    // Quick Jump Filters
     'anatomy.filter.all': { en: 'All Modules', id: 'Semua Modul' },
     'anatomy.filter.layout': { en: '01. Layout', id: '01. Layout' },
     'anatomy.filter.pcbmcu': { en: '02. PCB and MCU', id: '02. PCB dan MCU' },
@@ -483,8 +483,8 @@
     'order.maps.open': { en: 'Open in Maps ↗', id: 'Buka di Maps ↗' },
     'order.maps.benchmark': { en: 'Landmark:', id: 'Patokan:' },
     'order.maps.notes': {
-      en: 'Enter alley, beside Pesantren Rumah Prestasi / As-Salam.',
-      id: 'Masuk Gang, samping pesantren rumah prestasi / As-Salam'
+      en: 'Enter alley, beside Pesantren Rumah Prestasi / As-Salam (Black and Green Gate inside alley).',
+      id: 'Masuk Gang, samping pesantren Rumah Prestasi / As-Salam (Pagar Hitam Hijau dalam Gang)'
     },
     'order.maps.copy': { en: 'Copy Shipping Address', id: 'Salin Alamat Kirim' },
     'order.maps.copied': { en: 'Address Copied! ✓', id: 'Alamat Tersalin! ✓' },
@@ -528,7 +528,7 @@
       if (tz.includes('Jakarta') || tz.includes('Makassar') || tz.includes('Jayapura') || tz.includes('Pontianak') || tz.toLowerCase().includes('indonesia')) {
         isIndonesian = true;
       }
-    } catch (e) {}
+    } catch (e) { }
 
     return isIndonesian ? 'id' : 'en';
   }
@@ -542,13 +542,13 @@
 
     // Update active label in button (.lang-current-label)
     var labels = document.querySelectorAll('.lang-current-label');
-    labels.forEach(function(el) {
+    labels.forEach(function (el) {
       el.textContent = currentLang.toUpperCase();
     });
 
     // Update active state in dropdown options
     var optBtns = document.querySelectorAll('.lang-opt-btn');
-    optBtns.forEach(function(btn) {
+    optBtns.forEach(function (btn) {
       var btnLang = btn.getAttribute('data-lang');
       if (btnLang === currentLang) {
         btn.classList.add('active');
@@ -559,7 +559,7 @@
 
     // Translate all elements with data-i18n
     var transEls = document.querySelectorAll('[data-i18n]');
-    transEls.forEach(function(el) {
+    transEls.forEach(function (el) {
       var key = el.getAttribute('data-i18n');
       if (DICTIONARY[key] && DICTIONARY[key][currentLang]) {
         el.innerHTML = DICTIONARY[key][currentLang];
@@ -568,7 +568,7 @@
 
     // Translate placeholder attributes
     var phEls = document.querySelectorAll('[data-i18n-ph]');
-    phEls.forEach(function(el) {
+    phEls.forEach(function (el) {
       var key = el.getAttribute('data-i18n-ph');
       if (DICTIONARY[key] && DICTIONARY[key][currentLang]) {
         el.setAttribute('placeholder', DICTIONARY[key][currentLang]);
@@ -579,13 +579,13 @@
     try {
       var ev = new CustomEvent('thockeebs-lang-changed', { detail: { lang: currentLang } });
       document.dispatchEvent(ev);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   // Toggle Dropdown Menu
   function toggleDropdown(show) {
     var menus = document.querySelectorAll('.lang-dropdown-menu');
-    menus.forEach(function(menu) {
+    menus.forEach(function (menu) {
       if (typeof show === 'boolean') {
         if (show) menu.classList.add('show');
         else menu.classList.remove('show');
@@ -596,7 +596,7 @@
   }
 
   // Global Click Handlers
-  document.addEventListener('click', function(e) {
+  document.addEventListener('click', function (e) {
     var toggleBtn = e.target.closest('.lang-toggle-btn');
     var optBtn = e.target.closest('.lang-opt-btn');
 
@@ -654,7 +654,7 @@
           dock.appendChild(pill);
         }
         var allPills = document.querySelectorAll('.framer-8qYMR, .thoc-nav-pill, .nav-pill');
-        allPills.forEach(function(p) {
+        allPills.forEach(function (p) {
           if (p.parentElement !== dock) {
             p.style.setProperty('display', 'none', 'important');
           }
@@ -671,7 +671,7 @@
           dock.remove();
         }
         var allPills = document.querySelectorAll('.framer-8qYMR, .thoc-nav-pill, .nav-pill');
-        allPills.forEach(function(p) {
+        allPills.forEach(function (p) {
           p.style.removeProperty('display');
         });
       }
@@ -682,15 +682,15 @@
   }
 
   window.ThocLang = {
-    get: function() { return currentLang; },
+    get: function () { return currentLang; },
     set: applyLanguage,
     dict: DICTIONARY,
-    t: function(key) { return (DICTIONARY[key] && DICTIONARY[key][currentLang]) || key; }
+    t: function (key) { return (DICTIONARY[key] && DICTIONARY[key][currentLang]) || key; }
   };
 
   // Run on initial load
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       applyLanguage(currentLang);
       setupMobileFloatingNav();
     });
