@@ -513,6 +513,53 @@
       will-change: transform;
     }
 
+    .merch-gallery-stage.is-img-loading .merch-main-img {
+      opacity: 0.42 !important;
+    }
+
+    .merch-stage-loader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: rgba(20, 20, 22, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .merch-gallery-stage.is-img-loading .merch-stage-loader {
+      opacity: 1;
+    }
+
+    .merch-stage-spinner {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      animation: merchSpin 0.7s linear infinite;
+    }
+
+    @keyframes merchSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
     @media (hover: hover) {
       .merch-gallery-stage:hover .merch-main-img {
         transform: scale(1.85);
@@ -1960,6 +2007,10 @@
               </div>
               <img id="merch-main-img" class="merch-main-img" src="Photo/Merchandise/Product/TShirt.jpg"
                 alt="ThocKeebs Exploded Switch T-Shirt">
+              <div class="merch-stage-loader" aria-hidden="true">
+                <span class="merch-stage-spinner"></span>
+                <span data-i18n="merch.product.loading">Memuat warna...</span>
+              </div>
               <div class="merch-zoom-hint">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2049,12 +2100,12 @@
                   <button type="button" class="merch-size-btn active" data-size="L">L</button>
                   <button type="button" class="merch-size-btn" data-size="XL">XL</button>
                   <button type="button" class="merch-size-btn" data-size="XXL">XXL <small
-                      style="opacity:.65;font-weight:500;">(+20K)</small></button>
+                      style="opacity:.65;font-weight:500;">(+10K)</small></button>
                   <button type="button" class="merch-size-btn" data-size="XXXL">XXXL <small
-                      style="opacity:.65;font-weight:500;">(+20K)</small></button>
+                      style="opacity:.65;font-weight:500;">(+10K)</small></button>
                 </div>
                 <p style="font-size:11.5px;opacity:0.65;margin:8px 0 0 0;" data-i18n="merch.step2.sizenote">Ukuran S–XL
-                  harga Rp 100.000 (normal Rp 120.000). Ukuran XXL &amp; XXXL harga Rp 120.000 (normal Rp 140.000).</p>
+                  harga Rp 100.000 (normal Rp 120.000). Ukuran XXL &amp; XXXL harga Rp 110.000 (+Rp 10.000, normal Rp 130.000).</p>
               </div>
 
               <div>
@@ -2369,8 +2420,8 @@
       var BASE_UNIT_PRICE = (window.THOC_CONFIG && window.THOC_CONFIG.merchandise && window.THOC_CONFIG.merchandise.preorderPrice) || 100000;
       var BASE_OLD_PRICE = (window.THOC_CONFIG && window.THOC_CONFIG.merchandise && window.THOC_CONFIG.merchandise.normalPrice) || 120000;
       var SIZE_SURCHARGES = (window.THOC_CONFIG && window.THOC_CONFIG.merchandise && window.THOC_CONFIG.merchandise.sizeSurcharges) || {
-        XXL: 20000,
-        XXXL: 20000
+        XXL: 10000,
+        XXXL: 10000
       };
 
       var COLORS = {
@@ -2379,6 +2430,18 @@
         red: { id: 'Merah', en: 'Red', src: 'Photo/Merchandise/Product/Colors/Red.jpg' },
         white: { id: 'Putih', en: 'White', src: 'Photo/Merchandise/Product/Colors/White.jpg' }
       };
+
+      if (window.THOC_CONFIG && window.THOC_CONFIG.merchandise && Array.isArray(window.THOC_CONFIG.merchandise.colors)) {
+        window.THOC_CONFIG.merchandise.colors.forEach(function (c) {
+          if (c && c.key && COLORS[c.key]) {
+            COLORS[c.key] = {
+              id: c.nameId || COLORS[c.key].id,
+              en: c.nameEn || COLORS[c.key].en,
+              src: c.image || COLORS[c.key].src
+            };
+          }
+        });
+      }
 
       function generateOrderId() {
         var rand = Math.floor(1000 + Math.random() * 9000);
@@ -2462,6 +2525,31 @@
         };
       }
 
+      var colorLoadToken = 0;
+      var imageCache = {};
+
+      function preloadColorImage(src) {
+        if (!src || imageCache[src]) return imageCache[src];
+        var img = new Image();
+        img.src = src;
+        imageCache[src] = img;
+        return img;
+      }
+
+      function preloadAllColors() {
+        Object.keys(COLORS).forEach(function (key) {
+          preloadColorImage(COLORS[key].src);
+        });
+      }
+
+      if (document.readyState === 'complete') {
+        setTimeout(preloadAllColors, 300);
+      } else {
+        window.addEventListener('load', function () {
+          setTimeout(preloadAllColors, 300);
+        });
+      }
+
       function selectColor(colorKey, updateThumb) {
         if (!COLORS[colorKey]) return;
         selectedColor = colorKey;
@@ -2476,12 +2564,36 @@
 
         if (updateThumb && mainImg) {
           var newSrc = COLORS[colorKey].src;
+          var myToken = ++colorLoadToken;
           if (mainImg.getAttribute('src') !== newSrc) {
-            mainImg.style.opacity = '0.35';
-            setTimeout(function () {
-              mainImg.src = newSrc;
-              mainImg.style.opacity = '1';
-            }, 90);
+            var cached = preloadColorImage(newSrc);
+            if (cached && cached.complete && cached.naturalWidth > 0) {
+              if (stageEl) stageEl.classList.remove('is-img-loading');
+              mainImg.style.opacity = '0.45';
+              setTimeout(function () {
+                if (myToken !== colorLoadToken) return;
+                mainImg.src = newSrc;
+                mainImg.style.opacity = '1';
+              }, 70);
+            } else {
+              if (stageEl) stageEl.classList.add('is-img-loading');
+              mainImg.style.opacity = '0.42';
+              var loader = new Image();
+              loader.onload = function () {
+                if (myToken !== colorLoadToken) return;
+                imageCache[newSrc] = loader;
+                mainImg.src = newSrc;
+                if (stageEl) stageEl.classList.remove('is-img-loading');
+                mainImg.style.opacity = '1';
+              };
+              loader.onerror = function () {
+                if (myToken !== colorLoadToken) return;
+                mainImg.src = newSrc;
+                if (stageEl) stageEl.classList.remove('is-img-loading');
+                mainImg.style.opacity = '1';
+              };
+              loader.src = newSrc;
+            }
           }
         }
 

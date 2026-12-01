@@ -62,8 +62,8 @@ const THOC_CONFIG = {
     normalPrice: 120000,
     preorderPrice: 100000,
     sizeSurcharges: {
-      XXL: 20000,
-      XXXL: 20000
+      XXL: 10000,
+      XXXL: 10000
     },
     isPreorder: true,
     colors: [

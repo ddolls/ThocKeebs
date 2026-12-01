@@ -500,13 +500,14 @@
     'merch.product.tag': { en: 'PRE-ORDER', id: 'PRE-ORDER' },
     'merch.product.zoomhint': { en: 'Hover to zoom', id: 'Arahkan kursor untuk zoom' },
     'merch.product.zoomhintMobile': { en: 'Tap photo to zoom', id: 'Tap foto untuk zoom' },
+    'merch.product.loading': { en: 'Loading color...', id: 'Memuat warna...' },
     'merch.product.title': { en: 'ThocKeebs Exploded Switch T-Shirt', id: 'ThocKeebs Exploded Switch T-Shirt' },
     'merch.product.promoTag': { en: 'PRE-ORDER PRICE', id: 'HARGA PRE-ORDER' },
     'merch.product.desc': {
       en: 'Heavyweight cotton tee built for daily comfort—available in 4 studio colorways with crisp front logo & detailed back switch schematic print.',
       id: 'Kaos bahan katun premium nyaman dipakai harian—tersedia dalam 4 pilihan warna dengan sablon logo depan minimalis & schematic switch detail di belakang.'
     },
-    'merch.spec.material': { en: '100% Cotton Combed', id: '100% Cotton Combed' },
+    'merch.spec.material': { en: '100% Cotton Combed 24S', id: '100% Cotton Combed 24S' },
     'merch.spec.print': { en: 'Exploded Switch Back Print', id: 'Sablon Switch Punggung' },
     'merch.spec.fit': { en: 'Unisex Regular Fit', id: 'Unisex Regular Fit' },
 
@@ -521,8 +522,8 @@
     'merch.step2.desc': { en: 'Select your T-shirt size and pre-order quantity.', id: 'Tentukan ukuran kaos (size) dan jumlah pcs yang ingin di-preorder.' },
     'merch.step2.sizelabel': { en: 'Select Size:', id: 'Pilih Ukuran:' },
     'merch.step2.sizenote': {
-      en: 'Standard sizes S–XL are Rp 100.000 (from Rp 120.000). Big sizes XXL & XXXL are Rp 120.000 (from Rp 140.000).',
-      id: 'Ukuran S–XL harga Rp 100.000 (normal Rp 120.000). Ukuran XXL & XXXL harga Rp 120.000 (normal Rp 140.000).'
+      en: 'Standard sizes S–XL are Rp 100.000 (from Rp 120.000). Big sizes XXL & XXXL are Rp 110.000 (+Rp 10.000, from Rp 130.000).',
+      id: 'Ukuran S–XL harga Rp 100.000 (normal Rp 120.000). Ukuran XXL & XXXL harga Rp 110.000 (+Rp 10.000, normal Rp 130.000).'
     },
     'merch.step2.qtylabel': { en: 'Order Quantity:', id: 'Jumlah Pesanan:' },
 
