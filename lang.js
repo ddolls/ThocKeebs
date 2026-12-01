@@ -521,8 +521,8 @@
     'merch.step2.desc': { en: 'Select your T-shirt size and pre-order quantity.', id: 'Tentukan ukuran kaos (size) dan jumlah pcs yang ingin di-preorder.' },
     'merch.step2.sizelabel': { en: 'Select Size:', id: 'Pilih Ukuran:' },
     'merch.step2.sizenote': {
-      en: 'Standard sizes S–XL are Rp 130.000. Big sizes: XXL (+Rp 10.000) & XXXL (+Rp 20.000).',
-      id: 'Ukuran S–XL harga Rp 130.000. Tambahan harga: XXL (+Rp 10.000) & XXXL (+Rp 20.000).'
+      en: 'Standard sizes S–XL are Rp 100.000 (from Rp 120.000). Big sizes XXL & XXXL are Rp 120.000 (from Rp 140.000).',
+      id: 'Ukuran S–XL harga Rp 100.000 (normal Rp 120.000). Ukuran XXL & XXXL harga Rp 120.000 (normal Rp 140.000).'
     },
     'merch.step2.qtylabel': { en: 'Order Quantity:', id: 'Jumlah Pesanan:' },
 
@@ -542,7 +542,7 @@
       id: 'Produk menggunakan sistem <strong>Pre-Order</strong>. Estimasi produksi & pengiriman akan dikonfirmasi langsung oleh admin via WhatsApp.'
     },
     'merch.summary.cta': { en: 'Pre-Order via WhatsApp', id: 'Pesan Pre-Order via WhatsApp' },
-    'merch.summary.perk1': { en: 'Special Pre-Order price (Rp 130.000 from Rp 150.000)', id: 'Harga spesial Pre-Order (Rp 130.000 dari Rp 150.000)' },
+    'merch.summary.perk1': { en: 'Special Pre-Order price (Rp 100.000 from Rp 120.000)', id: 'Harga spesial Pre-Order (Rp 100.000 dari Rp 120.000)' },
     'merch.summary.perk2': { en: '4 exclusive colorway options (Black, Blue, Red, White)', id: '4 pilihan warna eksklusif (Hitam, Biru, Merah, Putih)' },
     'merch.summary.perk3': { en: 'Quality check & neat protective packaging before shipping', id: 'Quality check & packing rapi aman sebelum pengiriman' },
     'merch.summary.chat': { en: 'Want to ask about sizing first? Chat Admin on WhatsApp ↗', id: 'Mau tanya size chart atau stok dulu? Chat Admin WhatsApp ↗' },

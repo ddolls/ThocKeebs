@@ -59,10 +59,10 @@ const THOC_CONFIG = {
   merchandise: {
     tshirtName: "ThocKeebs Exploded Switch T-Shirt",
     defaultThumbnail: "Photo/Merchandise/Product/TShirt.jpg",
-    normalPrice: 150000,
-    preorderPrice: 130000,
+    normalPrice: 120000,
+    preorderPrice: 100000,
     sizeSurcharges: {
-      XXL: 10000,
+      XXL: 20000,
       XXXL: 20000
     },
     isPreorder: true,
