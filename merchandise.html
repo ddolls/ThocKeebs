@@ -603,73 +603,6 @@
       }
     }
 
-    /* Color Thumbnails Strip */
-    .merch-thumb-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .merch-thumb-btn {
-      position: relative;
-      padding: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      background: #141416;
-      cursor: pointer;
-      aspect-ratio: 16 / 9;
-      transition: all 0.2s ease;
-    }
-
-    body.light-theme .merch-thumb-btn {
-      border-color: rgba(0, 0, 0, 0.12) !important;
-    }
-
-    .merch-thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease, opacity 0.2s ease;
-      opacity: 0.78;
-    }
-
-    .merch-thumb-btn:hover img {
-      transform: scale(1.06);
-      opacity: 1;
-    }
-
-    .merch-thumb-btn.active {
-      border-color: #ffffff !important;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
-    }
-
-    body.light-theme .merch-thumb-btn.active {
-      border-color: #252526 !important;
-      box-shadow: 0 0 0 2px rgba(37, 37, 38, 0.18) !important;
-    }
-
-    .merch-thumb-btn.active img {
-      opacity: 1;
-    }
-
-    .merch-thumb-label {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(15, 15, 17, 0.78);
-      color: #ffffff;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      pointer-events: none;
-    }
-
     /* Product Meta Info & Pricing */
     .merch-product-meta {
       margin-top: 20px;
@@ -1697,10 +1630,6 @@
         font-size: 22px;
       }
 
-      .merch-thumb-strip {
-        gap: 6px;
-      }
-
       .merch-preorder-badge {
         top: 8px;
         left: 8px;
@@ -1822,26 +1751,6 @@
                   zoom</span>
                 <span class="merch-zoom-hint-mobile" data-i18n="merch.product.zoomhintMobile">Tap foto untuk zoom</span>
               </div>
-            </div>
-
-            <!-- COLOR THUMBNAILS STRIP (Photo/Merchandise/Product/Colors/) -->
-            <div class="merch-thumb-strip" role="group" aria-label="Color preview thumbnails">
-              <button type="button" class="merch-thumb-btn" data-color-select="black" aria-label="Hitam / Black">
-                <img src="Photo/Merchandise/Product/Colors/Black.jpg" alt="ThocKeebs T-Shirt Black">
-                <span class="merch-thumb-label" data-i18n="merch.color.black">Hitam</span>
-              </button>
-              <button type="button" class="merch-thumb-btn" data-color-select="blue" aria-label="Biru / Blue">
-                <img src="Photo/Merchandise/Product/Colors/Blue.jpg" alt="ThocKeebs T-Shirt Blue">
-                <span class="merch-thumb-label" data-i18n="merch.color.blue">Biru</span>
-              </button>
-              <button type="button" class="merch-thumb-btn" data-color-select="red" aria-label="Merah / Red">
-                <img src="Photo/Merchandise/Product/Colors/Red.jpg" alt="ThocKeebs T-Shirt Red">
-                <span class="merch-thumb-label" data-i18n="merch.color.red">Merah</span>
-              </button>
-              <button type="button" class="merch-thumb-btn active" data-color-select="white" aria-label="Putih / White">
-                <img src="Photo/Merchandise/Product/Colors/White.jpg" alt="ThocKeebs T-Shirt White">
-                <span class="merch-thumb-label" data-i18n="merch.color.white">Putih</span>
-              </button>
             </div>
 
             <!-- PRODUCT INFO & PRICING -->
