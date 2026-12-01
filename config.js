@@ -61,6 +61,10 @@ const THOC_CONFIG = {
     defaultThumbnail: "Photo/Merchandise/Product/TShirt.jpg",
     normalPrice: 150000,
     preorderPrice: 130000,
+    sizeSurcharges: {
+      XXL: 10000,
+      XXXL: 20000
+    },
     isPreorder: true,
     colors: [
       { key: "black", nameId: "Hitam", nameEn: "Black", hex: "#141416", image: "Photo/Merchandise/Product/Colors/Black.jpg" },

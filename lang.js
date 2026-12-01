@@ -520,6 +520,10 @@
     'merch.step2.title': { en: 'Size & Quantity', id: 'Ukuran & Jumlah' },
     'merch.step2.desc': { en: 'Select your T-shirt size and pre-order quantity.', id: 'Tentukan ukuran kaos (size) dan jumlah pcs yang ingin di-preorder.' },
     'merch.step2.sizelabel': { en: 'Select Size:', id: 'Pilih Ukuran:' },
+    'merch.step2.sizenote': {
+      en: 'Standard sizes S–XL are Rp 130.000. Big sizes: XXL (+Rp 10.000) & XXXL (+Rp 20.000).',
+      id: 'Ukuran S–XL harga Rp 130.000. Tambahan harga: XXL (+Rp 10.000) & XXXL (+Rp 20.000).'
+    },
     'merch.step2.qtylabel': { en: 'Order Quantity:', id: 'Jumlah Pesanan:' },
 
     'merch.step3.title': { en: 'Customer & Shipping Information', id: 'Informasi Pemesan & Pengiriman' },

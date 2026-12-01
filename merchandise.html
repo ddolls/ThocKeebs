@@ -1,15 +1,17 @@
 <!doctype html>
 <!-- ThocKeebs Studio · Merchandise Pre-Order Page -->
 <html lang="en" class="light-theme" data-theme="light" data-redirect-timezone="1" dir="ltr">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Merchandise — ThocKeebs</title>
-  <meta name="description" content="Official ThocKeebs Merchandise Pre-Order. Kaos ThocKeebs Exploded Mechanical Switch dengan pilihan warna Hitam, Biru, Merah, dan Putih.">
+  <meta name="description"
+    content="Official ThocKeebs Merchandise Pre-Order. Kaos ThocKeebs Exploded Mechanical Switch dengan pilihan warna Hitam, Biru, Merah, dan Putih.">
   <link rel="canonical" href="merchandise">
 
   <script>
-    (function(){
+    (function () {
       var t = localStorage.getItem('thockeebs-theme');
       if (t === 'dark') {
         document.documentElement.classList.remove('light-theme');
@@ -25,10 +27,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
 
   <style id="thockeebs-master-visibility">
-    :root, html, body {
+    :root,
+    html,
+    body {
       background-color: #f0f0f1 !important;
       color: rgb(37, 37, 38) !important;
       margin: 0;
@@ -37,18 +43,27 @@
       box-sizing: border-box;
       -webkit-font-smoothing: antialiased;
     }
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
-    html.dark-theme, body.dark-theme {
+
+    html.dark-theme,
+    body.dark-theme {
       background-color: #252526 !important;
       color: rgb(240, 240, 241) !important;
     }
-    html.light-theme, body.light-theme {
+
+    html.light-theme,
+    body.light-theme {
       background-color: #f0f0f1 !important;
       color: rgb(37, 37, 38) !important;
     }
+
     @media (prefers-color-scheme: dark) {
+
       html:not(.dark-theme),
       html:not(.dark-theme) body,
       body:not(.dark-theme) {
@@ -65,6 +80,7 @@
       padding: 0 4px;
       height: 100%;
     }
+
     .lang-toggle-btn {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
@@ -83,20 +99,24 @@
       transition: all 0.15s ease;
       user-select: none;
     }
+
     body.light-theme .lang-toggle-btn,
     html.light-theme .lang-toggle-btn {
       border-color: rgba(37, 37, 38, 0.25) !important;
       color: #252526 !important;
     }
+
     .lang-toggle-btn:hover {
       background: rgba(255, 255, 255, 0.1);
       border-color: rgba(255, 255, 255, 0.4);
     }
+
     body.light-theme .lang-toggle-btn:hover,
     html.light-theme .lang-toggle-btn:hover {
       background: rgba(0, 0, 0, 0.06) !important;
       border-color: rgba(0, 0, 0, 0.35) !important;
     }
+
     .lang-dropdown-menu {
       display: none !important;
       position: absolute;
@@ -113,16 +133,19 @@
       flex-direction: column;
       gap: 2px;
     }
+
     .lang-dropdown-menu.show,
     .thoc-lang-slot:hover .lang-dropdown-menu {
       display: flex !important;
     }
+
     body.light-theme .lang-dropdown-menu,
     html.light-theme .lang-dropdown-menu {
       background: #ffffff !important;
       border-color: rgba(0, 0, 0, 0.15) !important;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
     }
+
     .lang-opt-btn {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
@@ -137,21 +160,26 @@
       width: 100%;
       transition: all 0.15s ease;
     }
+
     body.light-theme .lang-opt-btn,
     html.light-theme .lang-opt-btn {
       color: #252526 !important;
     }
+
     .lang-opt-btn:hover {
       background: rgba(255, 255, 255, 0.12);
     }
+
     body.light-theme .lang-opt-btn:hover,
     html.light-theme .lang-opt-btn:hover {
       background: rgba(0, 0, 0, 0.06) !important;
     }
+
     .lang-opt-btn.active {
       background: #ffffff !important;
       color: #252526 !important;
     }
+
     body.light-theme .lang-opt-btn.active,
     html.light-theme .lang-opt-btn.active {
       background: #252526 !important;
@@ -172,6 +200,7 @@
       pointer-events: none;
       padding: 0 16px;
     }
+
     .thoc-nav-container {
       pointer-events: auto;
       display: flex;
@@ -180,10 +209,12 @@
       width: 100%;
       max-width: 1200px;
     }
+
     .thoc-nav-left {
       display: flex;
       align-items: center;
     }
+
     .thoc-home-btn {
       width: 44px;
       height: 44px;
@@ -197,12 +228,14 @@
       text-decoration: none;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
+
     body.light-theme .thoc-home-btn {
       background: #ffffff !important;
       border-color: rgba(0, 0, 0, 0.1) !important;
       color: #252526 !important;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     }
+
     .thoc-nav-pill {
       background: #171717;
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -214,11 +247,13 @@
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
+
     body.light-theme .thoc-nav-pill {
       background: #ffffff !important;
       border-color: rgba(0, 0, 0, 0.1) !important;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     }
+
     .thoc-nav-link {
       font-size: 13px;
       font-weight: 500;
@@ -231,30 +266,37 @@
       align-items: center;
       white-space: nowrap;
     }
+
     body.light-theme .thoc-nav-link {
       color: rgba(37, 37, 38, 0.7) !important;
     }
+
     .thoc-nav-link:hover {
       color: #f0f0f1;
     }
+
     body.light-theme .thoc-nav-link:hover {
       color: #252526 !important;
     }
+
     .thoc-nav-link.active {
       background: #2e2e2f;
       color: #ffffff;
       font-weight: 600;
     }
+
     body.light-theme .thoc-nav-link.active {
       background: #252526 !important;
       color: #ffffff !important;
     }
+
     .thoc-theme-toggle-slot {
       padding: 0 6px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+
     .theme-toggle-btn {
       width: 36px;
       height: 20px;
@@ -264,12 +306,13 @@
       position: relative;
       cursor: pointer;
       transition: background 0.2s;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
       outline: none;
       padding: 0;
       display: flex;
       align-items: center;
     }
+
     .theme-toggle-btn span {
       position: absolute;
       top: 2px;
@@ -278,19 +321,21 @@
       height: 16px;
       border-radius: 50%;
       background: #FFFFFF;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
-      transition: left 0.2s cubic-bezier(.4,1.2,.6,1);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      transition: left 0.2s cubic-bezier(.4, 1.2, .6, 1);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 10;
     }
+
     .thoc-nav-meta {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
       color: rgba(240, 240, 241, 0.6);
       letter-spacing: 0.02em;
     }
+
     body.light-theme .thoc-nav-meta {
       color: rgba(37, 37, 38, 0.6) !important;
     }
@@ -303,6 +348,7 @@
       flex-direction: column;
       position: relative;
     }
+
     .thockeebs-merch-main {
       width: 100%;
       max-width: 1200px;
@@ -310,10 +356,12 @@
       padding: 0 16px;
       flex: 1 0 auto;
     }
+
     .merch-hero-head {
       text-align: center;
       margin-bottom: 40px;
     }
+
     .merch-hero-pill {
       display: inline-flex;
       align-items: center;
@@ -330,10 +378,12 @@
       color: inherit;
       margin-bottom: 16px;
     }
+
     body.light-theme .merch-hero-pill {
       background: rgba(0, 0, 0, 0.05) !important;
       border-color: rgba(0, 0, 0, 0.12) !important;
     }
+
     .merch-hero-dot {
       width: 6px;
       height: 6px;
@@ -341,6 +391,7 @@
       background: #22c55e;
       box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
     }
+
     .merch-title {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: clamp(2.5rem, 5vw, 4rem);
@@ -350,6 +401,7 @@
       color: inherit;
       line-height: 1.1;
     }
+
     .merch-subtitle {
       max-width: 650px;
       margin: 0 auto;
@@ -366,6 +418,7 @@
       gap: 32px;
       align-items: start;
     }
+
     @media (max-width: 960px) {
       .order-layout-grid {
         grid-template-columns: 1fr;
@@ -382,17 +435,20 @@
       color: inherit;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
+
     body.light-theme .order-card-section {
       background-color: #ffffff !important;
       border-color: rgba(0, 0, 0, 0.08) !important;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
     }
+
     .order-section-header {
       display: flex;
       align-items: flex-start;
       gap: 12px;
       margin-bottom: 20px;
     }
+
     .order-step-num {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
@@ -405,15 +461,18 @@
       margin-top: 2px;
       flex-shrink: 0;
     }
+
     body.light-theme .order-step-num {
       border-color: rgba(0, 0, 0, 0.2) !important;
     }
+
     .order-section-title {
       font-size: 17px;
       font-weight: 600;
       margin: 0 0 4px 0;
       letter-spacing: -0.01em;
     }
+
     .order-section-desc {
       font-size: 13px;
       opacity: 0.65;
@@ -425,6 +484,7 @@
     .merch-gallery-card {
       padding: 20px;
     }
+
     .merch-gallery-stage {
       position: relative;
       width: 100%;
@@ -437,9 +497,11 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
+
     body.light-theme .merch-gallery-stage {
       border-color: rgba(0, 0, 0, 0.12) !important;
     }
+
     .merch-main-img {
       width: 100%;
       height: 100%;
@@ -450,24 +512,30 @@
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
       will-change: transform;
     }
+
     @media (hover: hover) {
       .merch-gallery-stage:hover .merch-main-img {
         transform: scale(1.85);
       }
+
       .merch-gallery-stage:hover .merch-zoom-hint {
         opacity: 0;
         transform: translateY(4px);
       }
     }
+
     .merch-gallery-stage.is-touch-zoomed {
       cursor: zoom-out;
     }
+
     .merch-gallery-stage.is-touch-zoomed .merch-main-img {
       transform: scale(1.75);
     }
+
     .merch-gallery-stage.is-touch-zoomed .merch-zoom-hint {
       opacity: 0;
     }
+
     .merch-preorder-badge {
       position: absolute;
       top: 14px;
@@ -490,6 +558,7 @@
       text-transform: uppercase;
       pointer-events: none;
     }
+
     .merch-preorder-badge-dot {
       width: 6px;
       height: 6px;
@@ -497,6 +566,7 @@
       background: #22c55e;
       box-shadow: 0 0 8px #22c55e;
     }
+
     .merch-zoom-hint {
       position: absolute;
       bottom: 12px;
@@ -518,12 +588,19 @@
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
+
     .merch-zoom-hint-mobile {
       display: none;
     }
+
     @media (hover: none) and (pointer: coarse) {
-      .merch-zoom-hint-desktop { display: none; }
-      .merch-zoom-hint-mobile { display: inline; }
+      .merch-zoom-hint-desktop {
+        display: none;
+      }
+
+      .merch-zoom-hint-mobile {
+        display: inline;
+      }
     }
 
     /* Color Thumbnails Strip */
@@ -533,6 +610,7 @@
       gap: 10px;
       margin-top: 12px;
     }
+
     .merch-thumb-btn {
       position: relative;
       padding: 0;
@@ -544,9 +622,11 @@
       aspect-ratio: 16 / 9;
       transition: all 0.2s ease;
     }
+
     body.light-theme .merch-thumb-btn {
       border-color: rgba(0, 0, 0, 0.12) !important;
     }
+
     .merch-thumb-btn img {
       width: 100%;
       height: 100%;
@@ -555,21 +635,26 @@
       transition: transform 0.25s ease, opacity 0.2s ease;
       opacity: 0.78;
     }
+
     .merch-thumb-btn:hover img {
       transform: scale(1.06);
       opacity: 1;
     }
+
     .merch-thumb-btn.active {
       border-color: #ffffff !important;
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
     }
+
     body.light-theme .merch-thumb-btn.active {
       border-color: #252526 !important;
       box-shadow: 0 0 0 2px rgba(37, 37, 38, 0.18) !important;
     }
+
     .merch-thumb-btn.active img {
       opacity: 1;
     }
+
     .merch-thumb-label {
       position: absolute;
       bottom: 4px;
@@ -591,9 +676,11 @@
       padding-top: 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
+
     body.light-theme .merch-product-meta {
       border-top-color: rgba(0, 0, 0, 0.08) !important;
     }
+
     .merch-product-title-row {
       display: flex;
       justify-content: space-between;
@@ -602,6 +689,7 @@
       gap: 12px;
       margin-bottom: 10px;
     }
+
     .merch-product-name {
       font-size: 22px;
       font-weight: 700;
@@ -609,6 +697,7 @@
       margin: 0;
       line-height: 1.25;
     }
+
     .merch-price-row {
       display: flex;
       align-items: baseline;
@@ -616,6 +705,7 @@
       gap: 12px;
       margin: 8px 0 12px 0;
     }
+
     .merch-price-old {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 16px;
@@ -625,6 +715,7 @@
       opacity: 0.45;
       color: inherit;
     }
+
     .merch-price-now {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 26px;
@@ -632,9 +723,11 @@
       letter-spacing: -0.02em;
       color: #ffffff;
     }
+
     body.light-theme .merch-price-now {
       color: #18181b !important;
     }
+
     .merch-promo-tag {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 10px;
@@ -646,22 +739,26 @@
       border: 1px solid rgba(34, 197, 94, 0.35);
       color: #4ade80;
     }
+
     body.light-theme .merch-promo-tag {
       background: rgba(22, 163, 74, 0.1) !important;
       border-color: rgba(22, 163, 74, 0.3) !important;
       color: #15803d !important;
     }
+
     .merch-product-desc {
       font-size: 13.5px;
       line-height: 1.55;
       opacity: 0.72;
       margin: 0 0 14px 0;
     }
+
     .merch-spec-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
+
     .merch-spec-pill {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
@@ -671,6 +768,7 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       opacity: 0.85;
     }
+
     body.light-theme .merch-spec-pill {
       background: rgba(0, 0, 0, 0.04) !important;
       border-color: rgba(0, 0, 0, 0.1) !important;
@@ -682,11 +780,13 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
+
     @media (max-width: 600px) {
       .merch-colors-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
+
     .merch-color-card {
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
@@ -702,38 +802,46 @@
       text-align: left;
       user-select: none;
     }
+
     body.light-theme .merch-color-card {
       border-color: rgba(0, 0, 0, 0.1) !important;
       background: rgba(0, 0, 0, 0.02) !important;
     }
+
     .merch-color-card:hover {
       border-color: rgba(255, 255, 255, 0.35);
       transform: translateY(-1px);
     }
+
     body.light-theme .merch-color-card:hover {
       border-color: rgba(0, 0, 0, 0.35) !important;
     }
+
     .merch-color-card.active {
       border-color: #ffffff !important;
       background: rgba(255, 255, 255, 0.1) !important;
       box-shadow: 0 0 0 1px #ffffff;
     }
+
     body.light-theme .merch-color-card.active {
       border-color: #252526 !important;
       background: rgba(0, 0, 0, 0.07) !important;
       box-shadow: 0 0 0 1px #252526 !important;
     }
+
     .merch-swatch-dot {
       width: 22px;
       height: 22px;
       border-radius: 50%;
       flex-shrink: 0;
       border: 2px solid rgba(255, 255, 255, 0.25);
-      box-shadow: inset 0 1px 2px rgba(0,0,0,0.25);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
     }
+
     body.light-theme .merch-swatch-dot {
       border-color: rgba(0, 0, 0, 0.22) !important;
     }
+
     .merch-color-name {
       font-size: 13px;
       font-weight: 600;
@@ -745,6 +853,7 @@
       flex-direction: column;
       gap: 18px;
     }
+
     .merch-sub-label {
       display: block;
       font-size: 12px;
@@ -752,11 +861,13 @@
       opacity: 0.78;
       margin-bottom: 8px;
     }
+
     .merch-sizes-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
+
     .merch-size-btn {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 13px;
@@ -770,25 +881,31 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+
     body.light-theme .merch-size-btn {
       border-color: rgba(0, 0, 0, 0.16) !important;
     }
+
     .merch-size-btn:hover {
       border-color: rgba(255, 255, 255, 0.4);
     }
+
     body.light-theme .merch-size-btn:hover {
       border-color: rgba(0, 0, 0, 0.4) !important;
     }
+
     .merch-size-btn.active {
       background: #ffffff !important;
       color: #252526 !important;
       border-color: #ffffff !important;
     }
+
     body.light-theme .merch-size-btn.active {
       background: #252526 !important;
       color: #ffffff !important;
       border-color: #252526 !important;
     }
+
     .merch-qty-box {
       display: inline-flex;
       align-items: center;
@@ -797,10 +914,12 @@
       background: rgba(0, 0, 0, 0.18);
       overflow: hidden;
     }
+
     body.light-theme .merch-qty-box {
       border-color: rgba(0, 0, 0, 0.15) !important;
       background: #f4f4f5 !important;
     }
+
     .merch-qty-btn {
       width: 38px;
       height: 38px;
@@ -813,12 +932,15 @@
       cursor: pointer;
       transition: background 0.15s ease;
     }
+
     .merch-qty-btn:hover {
       background: rgba(255, 255, 255, 0.08);
     }
+
     body.light-theme .merch-qty-btn:hover {
       background: rgba(0, 0, 0, 0.06) !important;
     }
+
     .merch-qty-input {
       width: 48px;
       height: 38px;
@@ -835,11 +957,13 @@
       -moz-appearance: textfield;
       appearance: textfield;
     }
+
     .merch-qty-input::-webkit-outer-spin-button,
     .merch-qty-input::-webkit-inner-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
+
     body.light-theme .merch-qty-input {
       border-color: rgba(0, 0, 0, 0.1) !important;
     }
@@ -850,14 +974,17 @@
       grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
+
     @media (max-width: 640px) {
       .order-inputs-grid {
         grid-template-columns: 1fr;
       }
     }
+
     .order-field.full-width {
       grid-column: 1 / -1;
     }
+
     .order-label {
       display: block;
       font-size: 12px;
@@ -865,6 +992,7 @@
       margin-bottom: 6px;
       opacity: 0.8;
     }
+
     .order-input {
       width: 100%;
       background: #1e1e1f;
@@ -877,17 +1005,21 @@
       outline: none;
       transition: border-color 0.15s ease;
     }
+
     body.light-theme .order-input {
       background: #f0f0f1 !important;
       border-color: rgba(0, 0, 0, 0.14) !important;
       color: #252526 !important;
     }
+
     .order-input:focus {
       border-color: #ffffff;
     }
+
     body.light-theme .order-input:focus {
       border-color: #252526 !important;
     }
+
     .order-textarea {
       resize: vertical;
       min-height: 70px;
@@ -901,6 +1033,7 @@
       flex-direction: column;
       gap: 16px;
     }
+
     .order-summary-card {
       background-color: #2e2e2f;
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -910,14 +1043,17 @@
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
+
     body.light-theme .order-summary-card {
       background-color: #ffffff !important;
       border-color: rgba(0, 0, 0, 0.08) !important;
       box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
     }
+
     .summary-top-head {
       margin-bottom: 16px;
     }
+
     .summary-batch-pill {
       display: inline-flex;
       align-items: center;
@@ -933,11 +1069,13 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       margin-bottom: 8px;
     }
+
     body.light-theme .summary-batch-pill {
       background: rgba(0, 0, 0, 0.05) !important;
       color: inherit !important;
       border-color: rgba(0, 0, 0, 0.12) !important;
     }
+
     .summary-batch-dot {
       width: 5px;
       height: 5px;
@@ -945,12 +1083,14 @@
       background: #22c55e;
       box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
     }
+
     .summary-title {
       font-size: 18px;
       font-weight: 600;
       margin: 0;
       letter-spacing: -0.01em;
     }
+
     .summary-items-list {
       display: flex;
       flex-direction: column;
@@ -958,9 +1098,11 @@
       padding-bottom: 14px;
       margin-bottom: 16px;
     }
+
     body.light-theme .summary-items-list {
       border-bottom-color: rgba(0, 0, 0, 0.08) !important;
     }
+
     .summary-line {
       display: flex;
       justify-content: space-between;
@@ -968,31 +1110,37 @@
       padding: 8px 0;
       gap: 12px;
     }
+
     .summary-line-left {
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
+
     .summary-line-name {
       font-size: 13px;
       font-weight: 500;
     }
+
     .summary-line-meta {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
       opacity: 0.6;
     }
+
     .summary-line-old {
       text-decoration: line-through;
       opacity: 0.55;
       margin-right: 4px;
     }
+
     .summary-line-val {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
     }
+
     .summary-total-box {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1003,16 +1151,19 @@
       gap: 10px;
       margin-bottom: 14px;
     }
+
     body.light-theme .summary-total-box {
       background: rgba(0, 0, 0, 0.03) !important;
       border-color: rgba(0, 0, 0, 0.06) !important;
     }
+
     .summary-total-main {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       width: 100%;
     }
+
     .summary-total-label {
       font-size: 12px;
       font-weight: 600;
@@ -1020,15 +1171,18 @@
       letter-spacing: 0.05em;
       opacity: 0.7;
     }
+
     .summary-total-amount {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 24px;
       font-weight: 700;
       color: #ffffff;
     }
+
     body.light-theme .summary-total-amount {
       color: #252526 !important;
     }
+
     .summary-shipping-note {
       display: flex;
       align-items: center;
@@ -1039,14 +1193,17 @@
       line-height: 1.4;
       color: rgba(255, 255, 255, 0.65);
     }
+
     .summary-shipping-note svg {
       flex-shrink: 0;
       opacity: 0.8;
     }
+
     body.light-theme .summary-shipping-note {
       border-top-color: rgba(0, 0, 0, 0.08);
       color: rgba(0, 0, 0, 0.6) !important;
     }
+
     .summary-turnaround-box {
       font-size: 12px;
       line-height: 1.5;
@@ -1057,10 +1214,12 @@
       margin-bottom: 16px;
       opacity: 0.9;
     }
+
     body.light-theme .summary-turnaround-box {
       background: rgba(0, 0, 0, 0.02) !important;
       border-color: rgba(0, 0, 0, 0.06) !important;
     }
+
     .order-submit-btn {
       width: 100%;
       background: #ffffff;
@@ -1078,22 +1237,27 @@
       transition: all 0.15s ease;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
+
     body.light-theme .order-submit-btn {
       background: #252526 !important;
       color: #ffffff !important;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
     }
+
     .order-submit-btn:hover {
       transform: translateY(-1px);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
     }
+
     .order-submit-arrow {
       font-size: 15px;
       transition: transform 0.15s ease;
     }
+
     .order-submit-btn:hover .order-submit-arrow {
       transform: translateX(3px);
     }
+
     .summary-perks {
       margin-top: 18px;
       padding-top: 14px;
@@ -1102,9 +1266,11 @@
       flex-direction: column;
       gap: 6px;
     }
+
     body.light-theme .summary-perks {
       border-top-color: rgba(0, 0, 0, 0.08) !important;
     }
+
     .summary-perk-item {
       font-size: 11px;
       opacity: 0.65;
@@ -1112,15 +1278,18 @@
       align-items: center;
       gap: 6px;
     }
+
     .perk-check {
       color: inherit;
       opacity: 0.85;
       font-weight: bold;
     }
+
     .summary-direct-chat {
       margin-top: 14px;
       text-align: center;
     }
+
     .summary-chat-link {
       font-size: 11px;
       color: inherit;
@@ -1129,6 +1298,7 @@
       text-underline-offset: 3px;
       transition: opacity 0.15s ease;
     }
+
     .summary-chat-link:hover {
       opacity: 1;
     }
@@ -1148,6 +1318,7 @@
       z-index: 5;
       background: transparent !important;
     }
+
     .thockeebs-ticker-track {
       display: flex;
       width: max-content;
@@ -1155,12 +1326,14 @@
       animation: thockeebs-ticker-marquee 36s linear infinite;
       will-change: transform;
     }
+
     .thockeebs-ticker-content {
       display: flex;
       white-space: nowrap;
       align-items: center;
       flex-shrink: 0;
     }
+
     .thockeebs-ticker-content span {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 96px;
@@ -1172,19 +1345,28 @@
       display: inline-block;
       transition: color 0.2s ease;
     }
+
     body.light-theme .thockeebs-ticker-content span,
     html.light-theme .thockeebs-ticker-content span {
       color: rgb(215, 215, 218) !important;
     }
+
     @keyframes thockeebs-ticker-marquee {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
     }
+
     @media (max-width: 768px) {
       .thockeebs-ticker-content span {
         font-size: 56px;
         padding-right: 32px;
       }
+
       .thockeebs-ticker-wrapper {
         padding: 16px 0 8px 0;
         margin-top: 20px;
@@ -1202,6 +1384,7 @@
       z-index: 10;
       background-color: transparent !important;
     }
+
     .thockeebs-footer-card {
       width: 100%;
       background-color: #2e2e2f !important;
@@ -1213,29 +1396,34 @@
       box-sizing: border-box;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
+
     body.light-theme .thockeebs-footer-card,
     html.light-theme .thockeebs-footer-card {
       background-color: #ffffff !important;
       color: #252526 !important;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     }
+
     .thockeebs-footer-nav {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 32px;
       width: 100%;
     }
+
     @media (max-width: 768px) {
       .thockeebs-footer-nav {
         grid-template-columns: 1fr;
         gap: 20px;
       }
     }
+
     .thockeebs-footer-column {
       display: flex;
       flex-direction: column;
       width: 100%;
     }
+
     .thockeebs-footer-head {
       display: flex;
       justify-content: space-between;
@@ -1244,9 +1432,11 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       margin-bottom: 14px;
     }
+
     body.light-theme .thockeebs-footer-head {
       border-bottom-color: rgba(0, 0, 0, 0.1) !important;
     }
+
     .thockeebs-footer-heading {
       display: flex;
       align-items: center;
@@ -1255,6 +1445,7 @@
       font-weight: 600;
       color: inherit;
     }
+
     .thockeebs-footer-dot {
       width: 6px;
       height: 6px;
@@ -1262,6 +1453,7 @@
       background-color: currentColor;
       display: inline-block;
     }
+
     .thockeebs-footer-num {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 10px;
@@ -1273,9 +1465,11 @@
       opacity: 0.8;
       line-height: 14px;
     }
+
     body.light-theme .thockeebs-footer-num {
       border-color: rgba(0, 0, 0, 0.2) !important;
     }
+
     .thockeebs-footer-links {
       display: flex;
       flex-direction: row;
@@ -1283,6 +1477,7 @@
       gap: 24px;
       align-items: center;
     }
+
     .thockeebs-footer-link {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 13px;
@@ -1295,13 +1490,16 @@
       gap: 4px;
       transition: opacity 0.15s ease;
     }
+
     .thockeebs-footer-link:hover {
       opacity: 1;
     }
+
     .thockeebs-external-arrow {
       font-size: 11px;
       opacity: 0.8;
     }
+
     .thockeebs-footer-brand {
       width: 100%;
       display: flex;
@@ -1310,18 +1508,21 @@
       margin: 28px 0 12px 0;
       user-select: none;
     }
+
     .thockeebs-footer-brand svg {
       width: 100%;
       max-width: 1200px;
       height: auto;
       display: block;
     }
+
     .thockeebs-footer-bottom {
       display: flex;
       justify-content: flex-end;
       align-items: center;
       padding-top: 8px;
     }
+
     .thockeebs-footer-credits {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 10px;
@@ -1353,33 +1554,42 @@
     }
 
     @media (max-width: 1024px) {
+
       body,
       .merch-page-wrapper,
       .thockeebs-merch-main,
       main {
         padding-bottom: 96px !important;
       }
+
       .thockeebs-footer-wrapper {
         padding-bottom: 84px !important;
       }
+
       .thockeebs-merch-main {
         margin-top: 86px !important;
       }
+
       .merch-hero-head {
         margin-bottom: 24px !important;
       }
+
       .merch-title {
         font-size: clamp(1.9rem, 7vw, 2.75rem) !important;
       }
+
       .merch-subtitle {
         font-size: 13.5px !important;
       }
+
       .order-card-section {
         padding: 18px 16px !important;
       }
+
       .merch-gallery-card {
         padding: 14px !important;
       }
+
       .order-summary-column {
         position: static !important;
         width: 100% !important;
@@ -1402,15 +1612,18 @@
         overflow-x: auto !important;
         scrollbar-width: none !important;
       }
+
       .thoc-floating-bottom-dock .thoc-nav-pill::-webkit-scrollbar {
         display: none !important;
       }
+
       body.light-theme .thoc-floating-bottom-dock .thoc-nav-pill,
       html.light-theme .thoc-floating-bottom-dock .thoc-nav-pill {
         background: rgba(255, 255, 255, 0.92) !important;
         border-color: rgba(0, 0, 0, 0.12) !important;
         box-shadow: 0 10px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.08) !important;
       }
+
       .thoc-floating-bottom-dock .thoc-nav-link {
         height: 30px !important;
         padding: 4px 7px !important;
@@ -1422,34 +1635,41 @@
         justify-content: center !important;
         flex-shrink: 0 !important;
       }
+
       .thoc-floating-bottom-dock .thoc-lang-slot {
         height: 30px !important;
         padding: 0 2px !important;
         flex-shrink: 0 !important;
       }
+
       .thoc-floating-bottom-dock .lang-toggle-btn {
         padding: 3px 5px !important;
         font-size: 9.5px !important;
         border-radius: 9999px !important;
         height: 24px !important;
       }
+
       .thoc-floating-bottom-dock .lang-dropdown-menu {
         top: auto !important;
         bottom: calc(100% + 10px) !important;
       }
+
       .thoc-floating-bottom-dock .thoc-theme-toggle-slot {
         height: 30px !important;
         padding: 0 4px !important;
         flex-shrink: 0 !important;
       }
+
       .thoc-floating-bottom-dock .theme-toggle-btn {
         width: 28px !important;
         height: 16px !important;
       }
+
       .thoc-floating-bottom-dock .theme-toggle-btn span {
         width: 12px !important;
         height: 12px !important;
       }
+
       body.light-theme .thoc-floating-bottom-dock .theme-toggle-btn span,
       html.light-theme .thoc-floating-bottom-dock .theme-toggle-btn span {
         left: 14px !important;
@@ -1462,26 +1682,32 @@
         padding: 2.5px 4px !important;
         gap: 1.5px !important;
       }
+
       .thoc-floating-bottom-dock .thoc-nav-link {
         height: 28px !important;
         padding: 3px 5.5px !important;
         font-size: 9.5px !important;
       }
+
       .merch-product-name {
         font-size: 18px;
       }
+
       .merch-price-now {
         font-size: 22px;
       }
+
       .merch-thumb-strip {
         gap: 6px;
       }
+
       .merch-preorder-badge {
         top: 8px;
         left: 8px;
         padding: 3px 8px;
         font-size: 9.5px;
       }
+
       .merch-zoom-hint {
         bottom: 8px;
         right: 8px;
@@ -1492,6 +1718,7 @@
   </style>
   <link rel="stylesheet" href="drivers.css">
 </head>
+
 <body class="light-theme" data-theme="light" toggle-theme="light">
 
   <div class="merch-page-wrapper">
@@ -1504,17 +1731,23 @@
         <div class="thoc-nav-left">
           <a href="./" class="thoc-home-btn" aria-label="Home">
             <svg width="20" height="20" viewBox="0 0 21 20" fill="currentColor">
-              <path d="M 20.461 15.508 L 17.32 6.884 C 17.316 6.872 17.312 6.86 17.306 6.849 L 17.303 6.841 C 17.297 6.826 17.289 6.811 17.28 6.796 L 17.274 6.786 L 17.252 6.753 L 17.243 6.741 C 17.225 6.716 17.205 6.692 17.182 6.67 L 17.177 6.663 C 17.151 6.639 17.123 6.617 17.093 6.597 L 17.087 6.597 C 17.037 6.566 16.983 6.543 16.927 6.529 L 15.984 6.277 L 14.307 1.666 C 14.295 1.627 14.279 1.589 14.259 1.553 L 14.256 1.548 C 14.172 1.404 14.028 1.304 13.863 1.276 L 9.173 0.02 C 9.03 -0.019 8.878 0 8.748 0.073 L 3.338 3.109 L 3.335 3.109 C 3.316 3.12 3.297 3.132 3.279 3.146 L 3.264 3.158 C 3.249 3.171 3.234 3.184 3.219 3.198 L 3.209 3.207 C 3.193 3.223 3.178 3.241 3.164 3.26 L 3.154 3.275 C 3.14 3.294 3.126 3.316 3.115 3.338 C 3.103 3.359 3.094 3.381 3.085 3.404 L 3.085 3.408 L 0.034 11.784 C -0.045 12.002 0.016 12.245 0.188 12.4 L 8.45 19.856 L 8.461 19.866 C 8.471 19.872 8.478 19.88 8.487 19.886 C 8.492 19.891 8.498 19.895 8.505 19.899 C 8.513 19.905 8.522 19.911 8.531 19.916 L 8.551 19.928 L 8.577 19.943 L 8.605 19.955 L 8.626 19.965 C 8.665 19.979 8.704 19.989 8.745 19.996 L 8.764 19.996 C 8.784 19.996 8.806 20 8.826 20 L 8.831 20 C 8.893 20 8.954 19.99 9.012 19.97 L 20.105 16.238 C 20.251 16.19 20.371 16.084 20.437 15.946 C 20.504 15.807 20.511 15.648 20.458 15.504 L 20.461 15.509 Z M 13.846 3.722 L 14.645 5.916 L 13.35 5.569 Z M 9.102 1.176 L 13.067 2.239 L 12.107 5.823 C 12.025 6.126 12.205 6.437 12.507 6.519 L 15.403 7.296 L 16.092 7.48 L 15.031 11.437 L 10.319 14.082 L 4.396 3.819 L 9.103 1.176 Z M 3.733 4.944 L 9.498 14.929 L 8.534 18.399 L 1.232 11.813 Z M 9.669 18.555 L 10.596 15.232 L 15.799 12.311 C 15.933 12.236 16.031 12.11 16.07 11.962 L 16.873 8.965 L 19.196 15.349 Z"/>
+              <path
+                d="M 20.461 15.508 L 17.32 6.884 C 17.316 6.872 17.312 6.86 17.306 6.849 L 17.303 6.841 C 17.297 6.826 17.289 6.811 17.28 6.796 L 17.274 6.786 L 17.252 6.753 L 17.243 6.741 C 17.225 6.716 17.205 6.692 17.182 6.67 L 17.177 6.663 C 17.151 6.639 17.123 6.617 17.093 6.597 L 17.087 6.597 C 17.037 6.566 16.983 6.543 16.927 6.529 L 15.984 6.277 L 14.307 1.666 C 14.295 1.627 14.279 1.589 14.259 1.553 L 14.256 1.548 C 14.172 1.404 14.028 1.304 13.863 1.276 L 9.173 0.02 C 9.03 -0.019 8.878 0 8.748 0.073 L 3.338 3.109 L 3.335 3.109 C 3.316 3.12 3.297 3.132 3.279 3.146 L 3.264 3.158 C 3.249 3.171 3.234 3.184 3.219 3.198 L 3.209 3.207 C 3.193 3.223 3.178 3.241 3.164 3.26 L 3.154 3.275 C 3.14 3.294 3.126 3.316 3.115 3.338 C 3.103 3.359 3.094 3.381 3.085 3.404 L 3.085 3.408 L 0.034 11.784 C -0.045 12.002 0.016 12.245 0.188 12.4 L 8.45 19.856 L 8.461 19.866 C 8.471 19.872 8.478 19.88 8.487 19.886 C 8.492 19.891 8.498 19.895 8.505 19.899 C 8.513 19.905 8.522 19.911 8.531 19.916 L 8.551 19.928 L 8.577 19.943 L 8.605 19.955 L 8.626 19.965 C 8.665 19.979 8.704 19.989 8.745 19.996 L 8.764 19.996 C 8.784 19.996 8.806 20 8.826 20 L 8.831 20 C 8.893 20 8.954 19.99 9.012 19.97 L 20.105 16.238 C 20.251 16.19 20.371 16.084 20.437 15.946 C 20.504 15.807 20.511 15.648 20.458 15.504 L 20.461 15.509 Z M 13.846 3.722 L 14.645 5.916 L 13.35 5.569 Z M 9.102 1.176 L 13.067 2.239 L 12.107 5.823 C 12.025 6.126 12.205 6.437 12.507 6.519 L 15.403 7.296 L 16.092 7.48 L 15.031 11.437 L 10.319 14.082 L 4.396 3.819 L 9.103 1.176 Z M 3.733 4.944 L 9.498 14.929 L 8.534 18.399 L 1.232 11.813 Z M 9.669 18.555 L 10.596 15.232 L 15.799 12.311 C 15.933 12.236 16.031 12.11 16.07 11.962 L 16.873 8.965 L 19.196 15.349 Z" />
             </svg>
           </a>
         </div>
 
         <!-- Center Nav Pill -->
         <nav class="thoc-nav-pill">
-          <div class="thoc-lang-slot" style="position:relative;display:flex;align-items:center;padding:0 4px;height:100%;">
+          <div class="thoc-lang-slot"
+            style="position:relative;display:flex;align-items:center;padding:0 4px;height:100%;">
             <button type="button" class="lang-toggle-btn" aria-label="Select language" aria-expanded="false">
               <span class="lang-current-label">EN</span>
-              <svg class="lang-chevron" width="8" height="8" viewBox="0 0 10 10" fill="currentColor" style="margin-left:4px;display:inline-block;transition:transform 0.2s;"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              <svg class="lang-chevron" width="8" height="8" viewBox="0 0 10 10" fill="currentColor"
+                style="margin-left:4px;display:inline-block;transition:transform 0.2s;">
+                <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" fill="none" />
+              </svg>
             </button>
             <div class="lang-dropdown-menu">
               <button type="button" class="lang-opt-btn" data-lang="en">EN</button>
@@ -1532,7 +1765,8 @@
             <button type="button" aria-pressed="false" class="theme-toggle-btn" aria-label="Toggle theme">
               <span>
                 <svg fill="#252526" width="12" height="12" viewBox="0 0 16 16">
-                  <path d="M2.34316 13.6569C5.46736 16.781 10.5327 16.781 13.6569 13.6569L2.34316 2.34315C-0.78103 5.46734 -0.78103 10.5327 2.34316 13.6569Z"/>
+                  <path
+                    d="M2.34316 13.6569C5.46736 16.781 10.5327 16.781 13.6569 13.6569L2.34316 2.34315C-0.78103 5.46734 -0.78103 10.5327 2.34316 13.6569Z" />
                 </svg>
               </span>
             </button>
@@ -1557,7 +1791,8 @@
           <span data-i18n="merch.badge">OFFICIAL APPAREL • PRE-ORDER OPEN</span>
         </div>
         <h1 class="merch-title" data-i18n="merch.hero.title">Merchandise</h1>
-        <p class="merch-subtitle" data-i18n="merch.hero.subtitle">Official ThocKeebs T-Shirt featuring an exploded mechanical switch blueprint on the back and clean studio branding on the chest. Open for Pre-Order.</p>
+        <p class="merch-subtitle" data-i18n="merch.hero.subtitle">Official ThocKeebs T-Shirt featuring an exploded
+          mechanical switch blueprint on the back and clean studio branding on the chest. Open for Pre-Order.</p>
       </div>
 
       <!-- INTERACTIVE MERCHANDISE & PRE-ORDER GRID -->
@@ -1573,20 +1808,18 @@
                 <span class="merch-preorder-badge-dot"></span>
                 <span data-i18n="merch.product.tag">PRE-ORDER</span>
               </div>
-              <img
-                id="merch-main-img"
-                class="merch-main-img"
-                src="Photo/Merchandise/Product/TShirt.jpg"
-                alt="ThocKeebs Exploded Switch T-Shirt"
-              >
+              <img id="merch-main-img" class="merch-main-img" src="Photo/Merchandise/Product/TShirt.jpg"
+                alt="ThocKeebs Exploded Switch T-Shirt">
               <div class="merch-zoom-hint">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                   <line x1="11" y1="8" x2="11" y2="14"></line>
                   <line x1="8" y1="11" x2="14" y2="11"></line>
                 </svg>
-                <span class="merch-zoom-hint-desktop" data-i18n="merch.product.zoomhint">Arahkan kursor untuk zoom</span>
+                <span class="merch-zoom-hint-desktop" data-i18n="merch.product.zoomhint">Arahkan kursor untuk
+                  zoom</span>
                 <span class="merch-zoom-hint-mobile" data-i18n="merch.product.zoomhintMobile">Tap foto untuk zoom</span>
               </div>
             </div>
@@ -1619,11 +1852,13 @@
               </div>
 
               <div class="merch-price-row">
-                <span class="merch-price-old">Rp. 150.000</span>
-                <span class="merch-price-now">Rp. 130.000</span>
+                <span class="merch-price-old" id="merch-price-old">Rp. 150.000</span>
+                <span class="merch-price-now" id="merch-price-now">Rp. 130.000</span>
               </div>
 
-              <p class="merch-product-desc" data-i18n="merch.product.desc">Kaos bahan katun premium nyaman dipakai harian—tersedia dalam 4 pilihan warna dengan sablon logo depan minimalis &amp; schematic switch detail di belakang.</p>
+              <p class="merch-product-desc" data-i18n="merch.product.desc">Kaos bahan katun premium nyaman dipakai
+                harian—tersedia dalam 4 pilihan warna dengan sablon logo depan minimalis &amp; schematic switch detail
+                di belakang.</p>
 
               <div class="merch-spec-pills">
                 <span class="merch-spec-pill" data-i18n="merch.spec.material">100% Cotton Combed</span>
@@ -1639,7 +1874,8 @@
               <span class="order-step-num">01</span>
               <div class="order-section-title-wrap">
                 <h3 class="order-section-title" data-i18n="merch.step1.title">Pilih Warna Kaos</h3>
-                <p class="order-section-desc" data-i18n="merch.step1.desc">Pilih varian warna untuk melihat tampilan thumbnail produk secara langsung.</p>
+                <p class="order-section-desc" data-i18n="merch.step1.desc">Pilih varian warna untuk melihat tampilan
+                  thumbnail produk secara langsung.</p>
               </div>
             </div>
 
@@ -1669,7 +1905,8 @@
               <span class="order-step-num">02</span>
               <div class="order-section-title-wrap">
                 <h3 class="order-section-title" data-i18n="merch.step2.title">Ukuran &amp; Jumlah</h3>
-                <p class="order-section-desc" data-i18n="merch.step2.desc">Tentukan ukuran kaos (size) dan jumlah pcs yang ingin di-preorder.</p>
+                <p class="order-section-desc" data-i18n="merch.step2.desc">Tentukan ukuran kaos (size) dan jumlah pcs
+                  yang ingin di-preorder.</p>
               </div>
             </div>
 
@@ -1681,15 +1918,19 @@
                   <button type="button" class="merch-size-btn" data-size="M">M</button>
                   <button type="button" class="merch-size-btn active" data-size="L">L</button>
                   <button type="button" class="merch-size-btn" data-size="XL">XL</button>
-                  <button type="button" class="merch-size-btn" data-size="XXL">XXL</button>
+                  <button type="button" class="merch-size-btn" data-size="XXL">XXL <small style="opacity:.65;font-weight:500;">(+10K)</small></button>
+                  <button type="button" class="merch-size-btn" data-size="XXXL">XXXL <small style="opacity:.65;font-weight:500;">(+20K)</small></button>
                 </div>
+                <p style="font-size:11.5px;opacity:0.65;margin:8px 0 0 0;" data-i18n="merch.step2.sizenote">Ukuran S–XL harga Rp 130.000. Tambahan harga: XXL (+Rp 10.000) &amp; XXXL (+Rp 20.000).</p>
               </div>
 
               <div>
                 <span class="merch-sub-label" data-i18n="merch.step2.qtylabel">Jumlah Pesanan:</span>
                 <div class="merch-qty-box">
-                  <button type="button" class="merch-qty-btn" id="merch-qty-minus" aria-label="Kurangi jumlah">−</button>
-                  <input type="number" id="merch-qty-input" class="merch-qty-input" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
+                  <button type="button" class="merch-qty-btn" id="merch-qty-minus"
+                    aria-label="Kurangi jumlah">−</button>
+                  <input type="number" id="merch-qty-input" class="merch-qty-input" min="1" max="99" value="1"
+                    inputmode="numeric" aria-label="Quantity">
                   <button type="button" class="merch-qty-btn" id="merch-qty-plus" aria-label="Tambah jumlah">+</button>
                 </div>
               </div>
@@ -1702,29 +1943,38 @@
               <span class="order-step-num">03</span>
               <div class="order-section-title-wrap">
                 <h3 class="order-section-title" data-i18n="merch.step3.title">Informasi Pemesan &amp; Pengiriman</h3>
-                <p class="order-section-desc" data-i18n="merch.step3.desc">Data detail untuk pendataan slot pre-order dan konfirmasi WhatsApp.</p>
+                <p class="order-section-desc" data-i18n="merch.step3.desc">Data detail untuk pendataan slot pre-order
+                  dan konfirmasi WhatsApp.</p>
               </div>
             </div>
 
             <div class="order-inputs-grid">
               <div class="order-field">
                 <label for="merch-cust-name" class="order-label" data-i18n="order.step6.name">Nama Lengkap *</label>
-                <input type="text" id="merch-cust-name" required data-i18n-ph="order.ph.name" placeholder="Contoh: Dimas Arya" class="order-input">
+                <input type="text" id="merch-cust-name" required data-i18n-ph="order.ph.name"
+                  placeholder="Contoh: Dimas Arya" class="order-input">
               </div>
 
               <div class="order-field">
-                <label for="merch-cust-phone" class="order-label" data-i18n="order.step6.phone">Nomor WhatsApp Aktif *</label>
-                <input type="tel" id="merch-cust-phone" required data-i18n-ph="order.ph.phone" placeholder="Contoh: 081234567890" class="order-input">
+                <label for="merch-cust-phone" class="order-label" data-i18n="order.step6.phone">Nomor WhatsApp Aktif
+                  *</label>
+                <input type="tel" id="merch-cust-phone" required data-i18n-ph="order.ph.phone"
+                  placeholder="Contoh: 081234567890" class="order-input">
               </div>
 
               <div class="order-field full-width">
-                <label for="merch-cust-notes" class="order-label" data-i18n="order.step6.notes">Catatan Tambahan (Opsional)</label>
-                <input type="text" id="merch-cust-notes" data-i18n-ph="merch.ph.notes" placeholder="Contoh: Titip catatan khusus atau pilihan kurir" class="order-input">
+                <label for="merch-cust-notes" class="order-label" data-i18n="order.step6.notes">Catatan Tambahan
+                  (Opsional)</label>
+                <input type="text" id="merch-cust-notes" data-i18n-ph="merch.ph.notes"
+                  placeholder="Contoh: Titip catatan khusus atau pilihan kurir" class="order-input">
               </div>
 
               <div class="order-field full-width">
-                <label for="merch-cust-address" class="order-label" data-i18n="merch.step3.address">Alamat Pengiriman Lengkap *</label>
-                <textarea id="merch-cust-address" rows="2" required data-i18n-ph="order.ph.address" placeholder="Nama Jalan, Kelurahan, Kecamatan, Kota, Kode Pos" class="order-input order-textarea"></textarea>
+                <label for="merch-cust-address" class="order-label" data-i18n="merch.step3.address">Alamat Pengiriman
+                  Lengkap *</label>
+                <textarea id="merch-cust-address" rows="2" required data-i18n-ph="order.ph.address"
+                  placeholder="Nama Jalan, Kelurahan, Kecamatan, Kota, Kode Pos"
+                  class="order-input order-textarea"></textarea>
               </div>
             </div>
           </div>
@@ -1750,7 +2000,8 @@
               <div class="summary-line">
                 <div class="summary-line-left">
                   <span class="summary-line-name" id="merch-sum-item-name">ThocKeebs T-Shirt (Putih • L)</span>
-                  <span class="summary-line-meta" id="merch-sum-item-meta">1 pcs @ <span class="summary-line-old">Rp. 150.000</span> Rp. 130.000</span>
+                  <span class="summary-line-meta" id="merch-sum-item-meta">1 pcs @ <span class="summary-line-old">Rp.
+                      150.000</span> Rp. 130.000</span>
                 </div>
                 <span class="summary-line-val" id="merch-sum-subtotal">Rp 130.000</span>
               </div>
@@ -1771,7 +2022,8 @@
                 <div class="summary-total-amount" id="merch-sum-grand-total">Rp 130.000</div>
               </div>
               <div class="summary-shipping-note">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10"></circle>
                   <line x1="12" y1="16" x2="12" y2="12"></line>
                   <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -1782,7 +2034,8 @@
 
             <!-- Pre-order Turnaround Box -->
             <div class="summary-turnaround-box" data-i18n="merch.summary.eta">
-              Produk menggunakan sistem <strong>Pre-Order</strong>. Estimasi produksi &amp; pengiriman akan dikonfirmasi langsung oleh admin via WhatsApp.
+              Produk menggunakan sistem <strong>Pre-Order</strong>. Estimasi produksi &amp; pengiriman akan dikonfirmasi
+              langsung oleh admin via WhatsApp.
             </div>
 
             <!-- Submit CTA -->
@@ -1809,7 +2062,8 @@
 
             <!-- Direct Chat Link -->
             <div class="summary-direct-chat">
-              <a href="https://wa.me/6285722333327?text=Halo%20Admin%20ThocKeebs%2C%20mau%20tanya%20pre-order%20Merchandise%20T-Shirt" target="_blank" rel="noopener noreferrer" class="summary-chat-link">
+              <a href="https://wa.me/6285722333327?text=Halo%20Admin%20ThocKeebs%2C%20mau%20tanya%20pre-order%20Merchandise%20T-Shirt"
+                target="_blank" rel="noopener noreferrer" class="summary-chat-link">
                 <span data-i18n="merch.summary.chat">Mau tanya size chart atau stok dulu? Chat Admin WhatsApp ↗</span>
               </a>
             </div>
@@ -1868,7 +2122,8 @@
               <span class="thockeebs-footer-num">02</span>
             </div>
             <div class="thockeebs-footer-links">
-              <a href="https://www.tiktok.com/@thockeebsofficial" target="_blank" rel="noopener noreferrer" class="thockeebs-footer-link">
+              <a href="https://www.tiktok.com/@thockeebsofficial" target="_blank" rel="noopener noreferrer"
+                class="thockeebs-footer-link">
                 <span>TikTok</span>
                 <span class="thockeebs-external-arrow">↗</span>
               </a>
@@ -1884,11 +2139,13 @@
               <span class="thockeebs-footer-num">03</span>
             </div>
             <div class="thockeebs-footer-links">
-              <a href="https://open-leobog.vercel.app" target="_blank" rel="noopener noreferrer" class="thockeebs-footer-link" title="Leobog Hi75C Pro Web Driver">
+              <a href="https://open-leobog.vercel.app" target="_blank" rel="noopener noreferrer"
+                class="thockeebs-footer-link" title="Leobog Hi75C Pro Web Driver">
                 <span>Leobog Hi75C Pro</span>
                 <span class="thockeebs-external-arrow">↗</span>
               </a>
-              <a href="https://openweikav.vercel.app" target="_blank" rel="noopener noreferrer" class="thockeebs-footer-link" title="Weikav WK75 Web Driver">
+              <a href="https://openweikav.vercel.app" target="_blank" rel="noopener noreferrer"
+                class="thockeebs-footer-link" title="Weikav WK75 Web Driver">
                 <span>Weikav WK75</span>
                 <span class="thockeebs-external-arrow">↗</span>
               </a>
@@ -1898,7 +2155,9 @@
 
         <div class="thockeebs-footer-brand">
           <svg viewBox="0 0 1200 280" xmlns="http://www.w3.org/2000/svg">
-            <text x="50%" y="78%" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" font-size="230" letter-spacing="-6px" fill="currentColor">thockeebs</text>
+            <text x="50%" y="78%" text-anchor="middle"
+              font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" font-size="230"
+              letter-spacing="-6px" fill="currentColor">thockeebs</text>
           </svg>
         </div>
 
@@ -1916,246 +2175,263 @@
   <script src="theme.js"></script>
 
   <script id="thockeebs-merch-engine">
-  (function() {
-    var UNIT_PRICE = (window.THOC_CONFIG && window.THOC_CONFIG.merchandise && window.THOC_CONFIG.merchandise.preorderPrice) || 130000;
-    var OLD_PRICE = (window.THOC_CONFIG && window.THOC_CONFIG.merchandise && window.THOC_CONFIG.merchandise.normalPrice) || 150000;
-
-    var COLORS = {
-      black: { id: 'Hitam', en: 'Black', src: 'Photo/Merchandise/Product/Colors/Black.jpg' },
-      blue:  { id: 'Biru',  en: 'Blue',  src: 'Photo/Merchandise/Product/Colors/Blue.jpg' },
-      red:   { id: 'Merah', en: 'Red',   src: 'Photo/Merchandise/Product/Colors/Red.jpg' },
-      white: { id: 'Putih', en: 'White', src: 'Photo/Merchandise/Product/Colors/White.jpg' }
-    };
-
-    function generateOrderId() {
-      var rand = Math.floor(1000 + Math.random() * 9000);
-      var prefix = (window.THOC_CONFIG && window.THOC_CONFIG.orderPrefix) ? window.THOC_CONFIG.orderPrefix : 'TK-';
-      return '#' + prefix + rand;
-    }
-
-    var orderId = '';
-    try {
-      orderId = sessionStorage.getItem('thockeebs_order_id');
-      if (!orderId) {
-        orderId = generateOrderId();
-        sessionStorage.setItem('thockeebs_order_id', orderId);
-      }
-    } catch (e) {
-      orderId = generateOrderId();
-    }
-
-    var orderIdEl = document.getElementById('merch-order-id-code');
-    if (orderIdEl) orderIdEl.textContent = orderId;
-
-    var selectedColor = 'white';
-    var selectedSize = 'L';
-    var quantity = 1;
-
-    var mainImg = document.getElementById('merch-main-img');
-    var stageEl = document.getElementById('merch-gallery-stage');
-    var colorControls = document.querySelectorAll('[data-color-select]');
-    var sizeBtns = document.querySelectorAll('[data-size]');
-    var qtyMinus = document.getElementById('merch-qty-minus');
-    var qtyPlus = document.getElementById('merch-qty-plus');
-    var qtyInput = document.getElementById('merch-qty-input');
-
-    var sumItemName = document.getElementById('merch-sum-item-name');
-    var sumItemMeta = document.getElementById('merch-sum-item-meta');
-    var sumSubtotal = document.getElementById('merch-sum-subtotal');
-    var sumGrandTotal = document.getElementById('merch-sum-grand-total');
-
-    function getIsEn() {
-      return (window.ThocLang && window.ThocLang.get) ? (window.ThocLang.get() === 'en') : false;
-    }
-
-    function updateSummary() {
-      var isEn = getIsEn();
-      var colorObj = COLORS[selectedColor] || COLORS.white;
-      var colorLabel = isEn ? colorObj.en : colorObj.id;
-      var total = quantity * UNIT_PRICE;
-
-      if (sumItemName) {
-        sumItemName.textContent = 'ThocKeebs T-Shirt (' + colorLabel + ' • ' + selectedSize + ')';
-      }
-      if (sumItemMeta) {
-        sumItemMeta.innerHTML = quantity + ' pcs @ <span class="summary-line-old">Rp. ' + OLD_PRICE.toLocaleString('id-ID') + '</span> Rp. ' + UNIT_PRICE.toLocaleString('id-ID');
-      }
-      if (sumSubtotal) {
-        sumSubtotal.textContent = 'Rp ' + total.toLocaleString('id-ID');
-      }
-      if (sumGrandTotal) {
-        sumGrandTotal.textContent = 'Rp ' + total.toLocaleString('id-ID');
-      }
-
-      return {
-        isEn: isEn,
-        colorLabel: colorLabel,
-        size: selectedSize,
-        qty: quantity,
-        unitPrice: UNIT_PRICE,
-        total: total
+    (function () {
+      var BASE_UNIT_PRICE = (window.THOC_CONFIG && window.THOC_CONFIG.merchandise && window.THOC_CONFIG.merchandise.preorderPrice) || 130000;
+      var BASE_OLD_PRICE = (window.THOC_CONFIG && window.THOC_CONFIG.merchandise && window.THOC_CONFIG.merchandise.normalPrice) || 150000;
+      var SIZE_SURCHARGES = (window.THOC_CONFIG && window.THOC_CONFIG.merchandise && window.THOC_CONFIG.merchandise.sizeSurcharges) || {
+        XXL: 10000,
+        XXXL: 20000
       };
-    }
 
-    function selectColor(colorKey, updateThumb) {
-      if (!COLORS[colorKey]) return;
-      selectedColor = colorKey;
+      var COLORS = {
+        black: { id: 'Hitam', en: 'Black', src: 'Photo/Merchandise/Product/Colors/Black.jpg' },
+        blue: { id: 'Biru', en: 'Blue', src: 'Photo/Merchandise/Product/Colors/Blue.jpg' },
+        red: { id: 'Merah', en: 'Red', src: 'Photo/Merchandise/Product/Colors/Red.jpg' },
+        white: { id: 'Putih', en: 'White', src: 'Photo/Merchandise/Product/Colors/White.jpg' }
+      };
 
-      colorControls.forEach(function(el) {
-        if (el.getAttribute('data-color-select') === colorKey) {
-          el.classList.add('active');
-        } else {
-          el.classList.remove('active');
-        }
-      });
-
-      if (updateThumb && mainImg) {
-        var newSrc = COLORS[colorKey].src;
-        if (mainImg.getAttribute('src') !== newSrc) {
-          mainImg.style.opacity = '0.35';
-          setTimeout(function() {
-            mainImg.src = newSrc;
-            mainImg.style.opacity = '1';
-          }, 90);
-        }
+      function generateOrderId() {
+        var rand = Math.floor(1000 + Math.random() * 9000);
+        var prefix = (window.THOC_CONFIG && window.THOC_CONFIG.orderPrefix) ? window.THOC_CONFIG.orderPrefix : 'TK-';
+        return '#' + prefix + rand;
       }
 
-      updateSummary();
-    }
+      var orderId = '';
+      try {
+        orderId = sessionStorage.getItem('thockeebs_order_id');
+        if (!orderId) {
+          orderId = generateOrderId();
+          sessionStorage.setItem('thockeebs_order_id', orderId);
+        }
+      } catch (e) {
+        orderId = generateOrderId();
+      }
 
-    colorControls.forEach(function(el) {
-      el.addEventListener('click', function() {
-        var cKey = el.getAttribute('data-color-select');
-        selectColor(cKey, true);
+      var orderIdEl = document.getElementById('merch-order-id-code');
+      if (orderIdEl) orderIdEl.textContent = orderId;
+
+      var selectedColor = 'white';
+      var selectedSize = 'L';
+      var quantity = 1;
+
+      var mainImg = document.getElementById('merch-main-img');
+      var stageEl = document.getElementById('merch-gallery-stage');
+      var colorControls = document.querySelectorAll('[data-color-select]');
+      var sizeBtns = document.querySelectorAll('[data-size]');
+      var qtyMinus = document.getElementById('merch-qty-minus');
+      var qtyPlus = document.getElementById('merch-qty-plus');
+      var qtyInput = document.getElementById('merch-qty-input');
+
+      var priceOldEl = document.getElementById('merch-price-old');
+      var priceNowEl = document.getElementById('merch-price-now');
+      var sumItemName = document.getElementById('merch-sum-item-name');
+      var sumItemMeta = document.getElementById('merch-sum-item-meta');
+      var sumSubtotal = document.getElementById('merch-sum-subtotal');
+      var sumGrandTotal = document.getElementById('merch-sum-grand-total');
+
+      function getIsEn() {
+        return (window.ThocLang && window.ThocLang.get) ? (window.ThocLang.get() === 'en') : false;
+      }
+
+      function updateSummary() {
+        var isEn = getIsEn();
+        var colorObj = COLORS[selectedColor] || COLORS.white;
+        var colorLabel = isEn ? colorObj.en : colorObj.id;
+        var surcharge = SIZE_SURCHARGES[selectedSize] || 0;
+        var unitPrice = BASE_UNIT_PRICE + surcharge;
+        var oldPrice = BASE_OLD_PRICE + surcharge;
+        var total = quantity * unitPrice;
+
+        if (priceOldEl) {
+          priceOldEl.textContent = 'Rp. ' + oldPrice.toLocaleString('id-ID');
+        }
+        if (priceNowEl) {
+          priceNowEl.textContent = 'Rp. ' + unitPrice.toLocaleString('id-ID');
+        }
+        if (sumItemName) {
+          sumItemName.textContent = 'ThocKeebs T-Shirt (' + colorLabel + ' • ' + selectedSize + ')';
+        }
+        if (sumItemMeta) {
+          sumItemMeta.innerHTML = quantity + ' pcs @ <span class="summary-line-old">Rp. ' + oldPrice.toLocaleString('id-ID') + '</span> Rp. ' + unitPrice.toLocaleString('id-ID');
+        }
+        if (sumSubtotal) {
+          sumSubtotal.textContent = 'Rp ' + total.toLocaleString('id-ID');
+        }
+        if (sumGrandTotal) {
+          sumGrandTotal.textContent = 'Rp ' + total.toLocaleString('id-ID');
+        }
+
+        return {
+          isEn: isEn,
+          colorLabel: colorLabel,
+          size: selectedSize,
+          qty: quantity,
+          unitPrice: unitPrice,
+          oldPrice: oldPrice,
+          total: total
+        };
+      }
+
+      function selectColor(colorKey, updateThumb) {
+        if (!COLORS[colorKey]) return;
+        selectedColor = colorKey;
+
+        colorControls.forEach(function (el) {
+          if (el.getAttribute('data-color-select') === colorKey) {
+            el.classList.add('active');
+          } else {
+            el.classList.remove('active');
+          }
+        });
+
+        if (updateThumb && mainImg) {
+          var newSrc = COLORS[colorKey].src;
+          if (mainImg.getAttribute('src') !== newSrc) {
+            mainImg.style.opacity = '0.35';
+            setTimeout(function () {
+              mainImg.src = newSrc;
+              mainImg.style.opacity = '1';
+            }, 90);
+          }
+        }
+
+        updateSummary();
+      }
+
+      colorControls.forEach(function (el) {
+        el.addEventListener('click', function () {
+          var cKey = el.getAttribute('data-color-select');
+          selectColor(cKey, true);
+        });
       });
-    });
 
-    sizeBtns.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        sizeBtns.forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        selectedSize = btn.getAttribute('data-size') || 'L';
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sizeBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          selectedSize = btn.getAttribute('data-size') || 'L';
+          updateSummary();
+        });
+      });
+
+      function setQty(val) {
+        var parsed = parseInt(val, 10);
+        if (isNaN(parsed) || parsed < 1) parsed = 1;
+        if (parsed > 99) parsed = 99;
+        quantity = parsed;
+        if (qtyInput && document.activeElement !== qtyInput) qtyInput.value = quantity;
+        updateSummary();
+      }
+
+      if (qtyMinus) {
+        qtyMinus.addEventListener('click', function () {
+          setQty(quantity - 1);
+          if (qtyInput) qtyInput.value = quantity;
+        });
+      }
+      if (qtyPlus) {
+        qtyPlus.addEventListener('click', function () {
+          setQty(quantity + 1);
+          if (qtyInput) qtyInput.value = quantity;
+        });
+      }
+      if (qtyInput) {
+        qtyInput.addEventListener('input', function () {
+          var raw = qtyInput.value.trim();
+          if (raw === '') return;
+          setQty(raw);
+        });
+        qtyInput.addEventListener('blur', function () {
+          setQty(qtyInput.value);
+          qtyInput.value = quantity;
+        });
+      }
+
+      // Interactive Hover Zoom (tracks cursor coordinates over thumbnail)
+      if (stageEl && mainImg) {
+        stageEl.addEventListener('mousemove', function (e) {
+          var rect = stageEl.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var x = ((e.clientX - rect.left) / rect.width) * 100;
+          var y = ((e.clientY - rect.top) / rect.height) * 100;
+          x = Math.max(0, Math.min(100, x));
+          y = Math.max(0, Math.min(100, y));
+          mainImg.style.transformOrigin = x.toFixed(1) + '% ' + y.toFixed(1) + '%';
+        });
+
+        stageEl.addEventListener('mouseleave', function () {
+          mainImg.style.transformOrigin = 'center center';
+        });
+
+        // Touch toggle zoom on mobile/tablet
+        stageEl.addEventListener('click', function (e) {
+          if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
+            var rect = stageEl.getBoundingClientRect();
+            if (e.clientX && e.clientY && rect.width && rect.height) {
+              var x = ((e.clientX - rect.left) / rect.width) * 100;
+              var y = ((e.clientY - rect.top) / rect.height) * 100;
+              mainImg.style.transformOrigin = Math.max(0, Math.min(100, x)).toFixed(1) + '% ' + Math.max(0, Math.min(100, y)).toFixed(1) + '%';
+            }
+            stageEl.classList.toggle('is-touch-zoomed');
+          }
+        });
+      }
+
+      // Form Submit to WhatsApp (Matching exact Lube Switch Order format)
+      var merchForm = document.getElementById('merch-preorder-form');
+      if (merchForm) {
+        merchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('merch-cust-name').value.trim();
+          var phone = document.getElementById('merch-cust-phone').value.trim();
+          var notes = document.getElementById('merch-cust-notes') ? document.getElementById('merch-cust-notes').value.trim() : '';
+          var shippingAddress = document.getElementById('merch-cust-address') ? document.getElementById('merch-cust-address').value.trim() : '';
+
+          var data = updateSummary();
+
+          var waLines = data.isEn ? [
+            "Hello ThocKeebs, I would like to book a pre-order slot for ThocKeebs merchandise [" + orderId + "]:\n",
+            "• Order ID: " + orderId,
+            "• Name: " + name,
+            "• WhatsApp: " + phone,
+            "• Product: ThocKeebs Exploded Switch T-Shirt (Pre-Order)",
+            "• Color: " + data.colorLabel,
+            "• Size: " + data.size,
+            "• Quantity: " + data.qty + " pcs (@ Rp " + data.unitPrice.toLocaleString('id-ID') + ")",
+            "• Notes: " + (notes || "-"),
+            "• Shipping Address: " + (shippingAddress || "-"),
+            "\n💰 ESTIMATED TOTAL: Rp " + data.total.toLocaleString('id-ID') + " (Shipping not included)",
+            "Status: Pre-Order"
+          ] : [
+            "Halo ThocKeebs, saya ingin booking slot pre-order merchandise ThocKeebs [" + orderId + "]:\n",
+            "• No. Order: " + orderId,
+            "• Nama: " + name,
+            "• WhatsApp: " + phone,
+            "• Produk: ThocKeebs Exploded Switch T-Shirt (Pre-Order)",
+            "• Warna: " + data.colorLabel,
+            "• Ukuran: " + data.size,
+            "• Jumlah: " + data.qty + " pcs (@ Rp " + data.unitPrice.toLocaleString('id-ID') + ")",
+            "• Catatan: " + (notes || "-"),
+            "• Alamat Pengiriman: " + (shippingAddress || "-"),
+            "\n💰 TOTAL ESTIMASI: Rp " + data.total.toLocaleString('id-ID') + " (Belum termasuk ongkos kirim)",
+            "Status: Pre-Order"
+          ];
+
+          var waMessage = waLines.filter(function (line) { return line !== ""; }).join("\n");
+          var waNumber = (window.THOC_CONFIG && window.THOC_CONFIG.whatsappNumber) ? window.THOC_CONFIG.whatsappNumber : '6285722333327';
+          var waUrl = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(waMessage);
+          window.open(waUrl, '_blank');
+        });
+      }
+
+      document.addEventListener('thockeebs-lang-changed', function () {
         updateSummary();
       });
-    });
 
-    function setQty(val) {
-      var parsed = parseInt(val, 10);
-      if (isNaN(parsed) || parsed < 1) parsed = 1;
-      if (parsed > 99) parsed = 99;
-      quantity = parsed;
-      if (qtyInput && document.activeElement !== qtyInput) qtyInput.value = quantity;
       updateSummary();
-    }
-
-    if (qtyMinus) {
-      qtyMinus.addEventListener('click', function() {
-        setQty(quantity - 1);
-        if (qtyInput) qtyInput.value = quantity;
-      });
-    }
-    if (qtyPlus) {
-      qtyPlus.addEventListener('click', function() {
-        setQty(quantity + 1);
-        if (qtyInput) qtyInput.value = quantity;
-      });
-    }
-    if (qtyInput) {
-      qtyInput.addEventListener('input', function() {
-        var raw = qtyInput.value.trim();
-        if (raw === '') return;
-        setQty(raw);
-      });
-      qtyInput.addEventListener('blur', function() {
-        setQty(qtyInput.value);
-        qtyInput.value = quantity;
-      });
-    }
-
-    // Interactive Hover Zoom (tracks cursor coordinates over thumbnail)
-    if (stageEl && mainImg) {
-      stageEl.addEventListener('mousemove', function(e) {
-        var rect = stageEl.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        var x = ((e.clientX - rect.left) / rect.width) * 100;
-        var y = ((e.clientY - rect.top) / rect.height) * 100;
-        x = Math.max(0, Math.min(100, x));
-        y = Math.max(0, Math.min(100, y));
-        mainImg.style.transformOrigin = x.toFixed(1) + '% ' + y.toFixed(1) + '%';
-      });
-
-      stageEl.addEventListener('mouseleave', function() {
-        mainImg.style.transformOrigin = 'center center';
-      });
-
-      // Touch toggle zoom on mobile/tablet
-      stageEl.addEventListener('click', function(e) {
-        if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
-          var rect = stageEl.getBoundingClientRect();
-          if (e.clientX && e.clientY && rect.width && rect.height) {
-            var x = ((e.clientX - rect.left) / rect.width) * 100;
-            var y = ((e.clientY - rect.top) / rect.height) * 100;
-            mainImg.style.transformOrigin = Math.max(0, Math.min(100, x)).toFixed(1) + '% ' + Math.max(0, Math.min(100, y)).toFixed(1) + '%';
-          }
-          stageEl.classList.toggle('is-touch-zoomed');
-        }
-      });
-    }
-
-    // Form Submit to WhatsApp (Matching exact Lube Switch Order format)
-    var merchForm = document.getElementById('merch-preorder-form');
-    if (merchForm) {
-      merchForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        var name = document.getElementById('merch-cust-name').value.trim();
-        var phone = document.getElementById('merch-cust-phone').value.trim();
-        var notes = document.getElementById('merch-cust-notes') ? document.getElementById('merch-cust-notes').value.trim() : '';
-        var shippingAddress = document.getElementById('merch-cust-address') ? document.getElementById('merch-cust-address').value.trim() : '';
-
-        var data = updateSummary();
-
-        var waLines = data.isEn ? [
-          "Hello ThocKeebs, I would like to book a pre-order slot for ThocKeebs merchandise [" + orderId + "]:\n",
-          "• Order ID: " + orderId,
-          "• Name: " + name,
-          "• WhatsApp: " + phone,
-          "• Product: ThocKeebs Exploded Switch T-Shirt (Pre-Order)",
-          "• Color: " + data.colorLabel,
-          "• Size: " + data.size,
-          "• Quantity: " + data.qty + " pcs (@ Rp " + data.unitPrice.toLocaleString('id-ID') + ")",
-          "• Notes: " + (notes || "-"),
-          "• Shipping Address: " + (shippingAddress || "-"),
-          "\n💰 ESTIMATED TOTAL: Rp " + data.total.toLocaleString('id-ID') + " (Shipping not included)",
-          "Status: Pre-Order"
-        ] : [
-          "Halo ThocKeebs, saya ingin booking slot pre-order merchandise ThocKeebs [" + orderId + "]:\n",
-          "• No. Order: " + orderId,
-          "• Nama: " + name,
-          "• WhatsApp: " + phone,
-          "• Produk: ThocKeebs Exploded Switch T-Shirt (Pre-Order)",
-          "• Warna: " + data.colorLabel,
-          "• Ukuran: " + data.size,
-          "• Jumlah: " + data.qty + " pcs (@ Rp " + data.unitPrice.toLocaleString('id-ID') + ")",
-          "• Catatan: " + (notes || "-"),
-          "• Alamat Pengiriman: " + (shippingAddress || "-"),
-          "\n💰 TOTAL ESTIMASI: Rp " + data.total.toLocaleString('id-ID') + " (Belum termasuk ongkos kirim)",
-          "Status: Pre-Order"
-        ];
-
-        var waMessage = waLines.filter(function(line) { return line !== ""; }).join("\n");
-        var waNumber = (window.THOC_CONFIG && window.THOC_CONFIG.whatsappNumber) ? window.THOC_CONFIG.whatsappNumber : '6285722333327';
-        var waUrl = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(waMessage);
-        window.open(waUrl, '_blank');
-      });
-    }
-
-    document.addEventListener('thockeebs-lang-changed', function() {
-      updateSummary();
-    });
-
-    updateSummary();
-  })();
+    })();
   </script>
   <script src="drivers.js"></script>
 </body>
+
 </html>
