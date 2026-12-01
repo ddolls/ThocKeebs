@@ -14,6 +14,7 @@
     'nav.drivers': { en: 'Drivers', id: 'Drivers' },
     'nav.anatomy': { en: 'Anatomy', id: 'Anatomy' },
     'nav.order': { en: 'Order', id: 'Order' },
+    'nav.merchandise': { en: 'Merchandise', id: 'Merchandise' },
     'nav.about': { en: 'About', id: 'About' },
     'nav.location': { en: 'Bandung, Indonesia.', id: 'Bandung, Indonesia.' },
 
@@ -488,6 +489,59 @@
     },
     'order.maps.copy': { en: 'Copy Shipping Address', id: 'Salin Alamat Kirim' },
     'order.maps.copied': { en: 'Address Copied! ✓', id: 'Alamat Tersalin! ✓' },
+
+    // --- Merchandise Page ---
+    'merch.badge': { en: 'OFFICIAL APPAREL • PRE-ORDER OPEN', id: 'OFFICIAL APPAREL • PRE-ORDER DIBUKA' },
+    'merch.hero.title': { en: 'Merchandise', id: 'Merchandise' },
+    'merch.hero.subtitle': {
+      en: 'Official ThocKeebs T-Shirt featuring an exploded mechanical switch blueprint on the back and clean studio branding on the chest. Open for Pre-Order.',
+      id: 'Kaos resmi ThocKeebs dengan grafis schematic mechanical switch di bagian punggung dan logo minimalis di dada. Dibuka sistem Pre-Order.'
+    },
+    'merch.product.tag': { en: 'PRE-ORDER', id: 'PRE-ORDER' },
+    'merch.product.zoomhint': { en: 'Hover to zoom', id: 'Arahkan kursor untuk zoom' },
+    'merch.product.zoomhintMobile': { en: 'Tap photo to zoom', id: 'Tap foto untuk zoom' },
+    'merch.product.title': { en: 'ThocKeebs Exploded Switch T-Shirt', id: 'ThocKeebs Exploded Switch T-Shirt' },
+    'merch.product.promoTag': { en: 'PRE-ORDER PRICE', id: 'HARGA PRE-ORDER' },
+    'merch.product.desc': {
+      en: 'Heavyweight cotton tee built for daily comfort—available in 4 studio colorways with crisp front logo & detailed back switch schematic print.',
+      id: 'Kaos bahan katun premium nyaman dipakai harian—tersedia dalam 4 pilihan warna dengan sablon logo depan minimalis & schematic switch detail di belakang.'
+    },
+    'merch.spec.material': { en: '100% Cotton Combed', id: '100% Cotton Combed' },
+    'merch.spec.print': { en: 'Exploded Switch Back Print', id: 'Sablon Switch Punggung' },
+    'merch.spec.fit': { en: 'Unisex Regular Fit', id: 'Unisex Regular Fit' },
+
+    'merch.step1.title': { en: 'Select Colorway', id: 'Pilih Warna Kaos' },
+    'merch.step1.desc': { en: 'Click any color option below to preview the product thumbnail live.', id: 'Pilih varian warna untuk melihat tampilan thumbnail produk secara langsung.' },
+    'merch.color.black': { en: 'Black', id: 'Hitam' },
+    'merch.color.blue': { en: 'Blue', id: 'Biru' },
+    'merch.color.red': { en: 'Red', id: 'Merah' },
+    'merch.color.white': { en: 'White', id: 'Putih' },
+
+    'merch.step2.title': { en: 'Size & Quantity', id: 'Ukuran & Jumlah' },
+    'merch.step2.desc': { en: 'Select your T-shirt size and pre-order quantity.', id: 'Tentukan ukuran kaos (size) dan jumlah pcs yang ingin di-preorder.' },
+    'merch.step2.sizelabel': { en: 'Select Size:', id: 'Pilih Ukuran:' },
+    'merch.step2.qtylabel': { en: 'Order Quantity:', id: 'Jumlah Pesanan:' },
+
+    'merch.step3.title': { en: 'Customer & Shipping Information', id: 'Informasi Pemesan & Pengiriman' },
+    'merch.step3.desc': { en: 'Details for pre-order batch recording and WhatsApp confirmation.', id: 'Data detail untuk pendataan slot pre-order dan konfirmasi WhatsApp.' },
+    'merch.step3.address': { en: 'Full Shipping Address *', id: 'Alamat Pengiriman Lengkap *' },
+    'merch.ph.notes': { en: 'e.g. Request gift packaging or preferred courier', id: 'Contoh: Titip catatan khusus atau pilihan kurir' },
+
+    'merch.summary.status': { en: 'Pre-Order Status', id: 'Status Produk' },
+    'merch.summary.statusMeta': { en: 'Pre-Order Batch Open', id: 'Sistem Pre-Order' },
+    'merch.summary.shippingnote': {
+      en: 'The price above does not include shipping costs',
+      id: 'Harga di atas belum termasuk dengan ongkos kirim'
+    },
+    'merch.summary.eta': {
+      en: 'Production operates on a <strong>Pre-Order</strong> basis. Estimated completion and dispatch updates are confirmed directly via WhatsApp.',
+      id: 'Produk menggunakan sistem <strong>Pre-Order</strong>. Estimasi produksi & pengiriman akan dikonfirmasi langsung oleh admin via WhatsApp.'
+    },
+    'merch.summary.cta': { en: 'Pre-Order via WhatsApp', id: 'Pesan Pre-Order via WhatsApp' },
+    'merch.summary.perk1': { en: 'Special Pre-Order price (Rp 130.000 from Rp 150.000)', id: 'Harga spesial Pre-Order (Rp 130.000 dari Rp 150.000)' },
+    'merch.summary.perk2': { en: '4 exclusive colorway options (Black, Blue, Red, White)', id: '4 pilihan warna eksklusif (Hitam, Biru, Merah, Putih)' },
+    'merch.summary.perk3': { en: 'Quality check & neat protective packaging before shipping', id: 'Quality check & packing rapi aman sebelum pengiriman' },
+    'merch.summary.chat': { en: 'Want to ask about sizing first? Chat Admin on WhatsApp ↗', id: 'Mau tanya size chart atau stok dulu? Chat Admin WhatsApp ↗' },
 
     // --- Works Project Pages ---
     'works.back': { en: '← Back to Works', id: '← Kembali ke Works' },

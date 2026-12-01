@@ -55,6 +55,21 @@ const THOC_CONFIG = {
     desolderPerSwitch: 1500        // Jasa Desolder per switch (khusus non-hotswap)
   },
 
+  // Konfigurasi Merchandise Pre-Order
+  merchandise: {
+    tshirtName: "ThocKeebs Exploded Switch T-Shirt",
+    defaultThumbnail: "Photo/Merchandise/Product/TShirt.jpg",
+    normalPrice: 150000,
+    preorderPrice: 130000,
+    isPreorder: true,
+    colors: [
+      { key: "black", nameId: "Hitam", nameEn: "Black", hex: "#141416", image: "Photo/Merchandise/Product/Colors/Black.jpg" },
+      { key: "blue",  nameId: "Biru",  nameEn: "Blue",  hex: "#0d1b8c", image: "Photo/Merchandise/Product/Colors/Blue.jpg" },
+      { key: "red",   nameId: "Merah", nameEn: "Red",   hex: "#a80d0d", image: "Photo/Merchandise/Product/Colors/Red.jpg" },
+      { key: "white", nameId: "Putih", nameEn: "White", hex: "#f4f4f5", image: "Photo/Merchandise/Product/Colors/White.jpg" }
+    ]
+  },
+
   // Database Antrean Pre-Order Demo (Pelanggan bisa cek status dengan ID ini atau No WA)
   sampleQueue: [
     {

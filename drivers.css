@@ -21,11 +21,13 @@
   }
 }
 
-/* 2. Floating Navbar Drivers & Anatomy Items */
+/* 2. Floating Navbar Drivers, Anatomy & Merchandise Items */
 .framer-8qYMR .framer-thoc-drivers-container,
 .framer-thoc-drivers-container,
 .framer-8qYMR .framer-thoc-anatomy-container,
-.framer-thoc-anatomy-container {
+.framer-thoc-anatomy-container,
+.framer-8qYMR .framer-thoc-merchandise-container,
+.framer-thoc-merchandise-container {
   cursor: pointer !important;
   flex: none !important;
   width: auto !important;
@@ -53,7 +55,8 @@
 }
 
 .framer-thoc-drivers-container p.framer-text,
-.framer-thoc-anatomy-container p.framer-text {
+.framer-thoc-anatomy-container p.framer-text,
+.framer-thoc-merchandise-container p.framer-text {
   margin: 0 !important;
 }
 
@@ -315,7 +318,7 @@ html.light-theme .thoc-driver-divider {
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
     flex-wrap: nowrap !important;
     background: rgba(30, 30, 32, 0.90) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
@@ -324,10 +327,18 @@ html.light-theme .thoc-driver-divider {
     box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
     border-radius: 9999px !important;
     padding: 3px 6px !important;
-    gap: 3px !important;
+    gap: 2px !important;
     height: 36px !important;
     box-sizing: border-box !important;
     max-width: 100% !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+  }
+
+  .thoc-floating-bottom-dock .framer-8qYMR::-webkit-scrollbar,
+  .thoc-floating-bottom-dock .thoc-nav-pill::-webkit-scrollbar,
+  .thoc-floating-bottom-dock .nav-pill::-webkit-scrollbar {
+    display: none !important;
   }
 
   body.light-theme .thoc-floating-bottom-dock .framer-8qYMR,
@@ -347,6 +358,7 @@ html.light-theme .thoc-driver-divider {
   .thoc-floating-bottom-dock .framer-zny3c4-container,
   .thoc-floating-bottom-dock .framer-thoc-drivers-container,
   .thoc-floating-bottom-dock .framer-thoc-anatomy-container,
+  .thoc-floating-bottom-dock .framer-thoc-merchandise-container,
   .thoc-floating-bottom-dock .thoc-drivers-nav-item,
   .thoc-floating-bottom-dock .thoc-nav-link,
   .thoc-floating-bottom-dock .nav-link,
@@ -413,41 +425,41 @@ html.light-theme .thoc-driver-divider {
 }
 
 @media (max-width: 480px), (max-width: 520px) and (orientation: portrait) {
-  .thoc-floating-bottom-dock .framer-8qYMR,
-  .thoc-floating-bottom-dock .thoc-nav-pill,
-  .thoc-floating-bottom-dock .nav-pill {
+  body .thoc-floating-bottom-dock .framer-8qYMR,
+  body .thoc-floating-bottom-dock .thoc-nav-pill,
+  body .thoc-floating-bottom-dock .nav-pill {
     padding: 2.5px 4px !important;
-    gap: 2px !important;
+    gap: 1.5px !important;
     height: 34px !important;
   }
 
-  .thoc-floating-bottom-dock .framer-8qYMR a,
-  .thoc-floating-bottom-dock a.framer-jrMkR,
-  .thoc-floating-bottom-dock .thoc-nav-link,
-  .thoc-floating-bottom-dock .nav-link {
+  body .thoc-floating-bottom-dock .framer-8qYMR a,
+  body .thoc-floating-bottom-dock a.framer-jrMkR,
+  body .thoc-floating-bottom-dock .thoc-nav-link,
+  body .thoc-floating-bottom-dock .nav-link {
     height: 28px !important;
-    padding: 3px 6px !important;
-    --ewxefe: 3px 6px 3px 6px !important;
-    font-size: 10px !important;
-  }
-
-  .thoc-floating-bottom-dock p.framer-text,
-  .thoc-floating-bottom-dock .framer-54qjam p {
-    font-size: 10px !important;
-  }
-
-  .thoc-floating-bottom-dock .lang-toggle-btn {
-    padding: 2px 4px !important;
+    padding: 3px 5.5px !important;
+    --ewxefe: 3px 5.5px 3px 5.5px !important;
     font-size: 9.5px !important;
+  }
+
+  body .thoc-floating-bottom-dock p.framer-text,
+  body .thoc-floating-bottom-dock .framer-54qjam p {
+    font-size: 9.5px !important;
+  }
+
+  body .thoc-floating-bottom-dock .lang-toggle-btn {
+    padding: 2px 4px !important;
+    font-size: 9px !important;
     height: 22px !important;
   }
 
-  .thoc-floating-bottom-dock .theme-toggle-btn {
+  body .thoc-floating-bottom-dock .theme-toggle-btn {
     width: 28px !important;
     height: 16px !important;
   }
 
-  .thoc-floating-bottom-dock .theme-toggle-btn span {
+  body .thoc-floating-bottom-dock .theme-toggle-btn span {
     width: 12px !important;
     height: 12px !important;
   }
@@ -459,41 +471,41 @@ html.light-theme .thoc-driver-divider {
 }
 
 @media (max-width: 380px) {
-  .thoc-floating-bottom-dock .framer-8qYMR,
-  .thoc-floating-bottom-dock .thoc-nav-pill,
-  .thoc-floating-bottom-dock .nav-pill {
+  body .thoc-floating-bottom-dock .framer-8qYMR,
+  body .thoc-floating-bottom-dock .thoc-nav-pill,
+  body .thoc-floating-bottom-dock .nav-pill {
     padding: 2px 3px !important;
-    gap: 1.5px !important;
+    gap: 1px !important;
     height: 32px !important;
   }
 
-  .thoc-floating-bottom-dock .framer-8qYMR a,
-  .thoc-floating-bottom-dock a.framer-jrMkR,
-  .thoc-floating-bottom-dock .thoc-nav-link,
-  .thoc-floating-bottom-dock .nav-link {
+  body .thoc-floating-bottom-dock .framer-8qYMR a,
+  body .thoc-floating-bottom-dock a.framer-jrMkR,
+  body .thoc-floating-bottom-dock .thoc-nav-link,
+  body .thoc-floating-bottom-dock .nav-link {
     height: 26px !important;
-    padding: 2px 5px !important;
-    --ewxefe: 2px 5px 2px 5px !important;
-    font-size: 9.2px !important;
+    padding: 2px 4px !important;
+    --ewxefe: 2px 4px 2px 4px !important;
+    font-size: 8.8px !important;
   }
 
-  .thoc-floating-bottom-dock p.framer-text,
-  .thoc-floating-bottom-dock .framer-54qjam p {
-    font-size: 9.2px !important;
+  body .thoc-floating-bottom-dock p.framer-text,
+  body .thoc-floating-bottom-dock .framer-54qjam p {
+    font-size: 8.8px !important;
   }
 
-  .thoc-floating-bottom-dock .lang-toggle-btn {
+  body .thoc-floating-bottom-dock .lang-toggle-btn {
     padding: 2px 3px !important;
     font-size: 8.5px !important;
     height: 20px !important;
   }
 
-  .thoc-floating-bottom-dock .theme-toggle-btn {
+  body .thoc-floating-bottom-dock .theme-toggle-btn {
     width: 26px !important;
     height: 15px !important;
   }
 
-  .thoc-floating-bottom-dock .theme-toggle-btn span {
+  body .thoc-floating-bottom-dock .theme-toggle-btn span {
     width: 11px !important;
     height: 11px !important;
   }
