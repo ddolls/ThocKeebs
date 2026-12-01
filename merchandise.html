@@ -495,11 +495,28 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       cursor: zoom-in;
       user-select: none;
+      touch-action: pan-y;
       -webkit-tap-highlight-color: transparent;
     }
 
     body.light-theme .merch-gallery-stage {
       border-color: rgba(0, 0, 0, 0.12) !important;
+    }
+
+    .merch-gallery-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .merch-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
 
     .merch-main-img {
@@ -513,8 +530,76 @@
       will-change: transform;
     }
 
-    .merch-gallery-stage.is-img-loading .merch-main-img {
+    .merch-gallery-stage.is-img-loading .merch-slide.is-active .merch-main-img {
       opacity: 0.42 !important;
+    }
+
+    .merch-slide-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: rgba(20, 20, 22, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .merch-slide-nav:hover {
+      background: rgba(20, 20, 22, 0.92);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .merch-slide-nav.prev {
+      left: 12px;
+    }
+
+    .merch-slide-nav.next {
+      right: 12px;
+    }
+
+    .merch-slide-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(20, 20, 22, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .merch-slide-dot-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .merch-slide-dot-btn.active {
+      background: #ffffff;
+      color: #141416;
     }
 
     .merch-stage-loader {
@@ -561,11 +646,11 @@
     }
 
     @media (hover: hover) {
-      .merch-gallery-stage:hover .merch-main-img {
+      .merch-gallery-stage:not(.is-controls-hover):hover .merch-slide.is-active .merch-main-img {
         transform: scale(1.85);
       }
 
-      .merch-gallery-stage:hover .merch-zoom-hint {
+      .merch-gallery-stage:not(.is-controls-hover):hover .merch-zoom-hint {
         opacity: 0;
         transform: translateY(4px);
       }
@@ -575,7 +660,7 @@
       cursor: zoom-out;
     }
 
-    .merch-gallery-stage.is-touch-zoomed .merch-main-img {
+    .merch-gallery-stage.is-touch-zoomed .merch-slide.is-active .merch-main-img {
       transform: scale(1.75);
     }
 
@@ -647,6 +732,42 @@
 
       .merch-zoom-hint-mobile {
         display: inline;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .merch-preorder-badge {
+        top: 10px;
+        left: 10px;
+        font-size: 9.5px;
+        padding: 4px 9px;
+      }
+
+      .merch-zoom-hint {
+        top: 10px;
+        right: 10px;
+        bottom: auto;
+        font-size: 9.5px;
+        padding: 4px 8px;
+      }
+
+      .merch-slide-dots {
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .merch-slide-nav {
+        width: 28px;
+        height: 28px;
+      }
+
+      .merch-slide-nav.prev {
+        left: 8px;
+      }
+
+      .merch-slide-nav.next {
+        right: 8px;
       }
     }
 
@@ -1906,8 +2027,9 @@
       }
 
       .merch-zoom-hint {
-        bottom: 8px;
+        top: 8px;
         right: 8px;
+        bottom: auto;
         padding: 3px 7px;
         font-size: 9.5px;
       }
@@ -2000,13 +2122,39 @@
 
           <!-- PRODUCT SHOWCASE GALLERY WITH HOVER ZOOM -->
           <div class="order-card-section merch-gallery-card">
-            <div class="merch-gallery-stage" id="merch-gallery-stage">
+            <div class="merch-gallery-stage" id="merch-gallery-stage" tabindex="0">
               <div class="merch-preorder-badge">
                 <span class="merch-preorder-badge-dot"></span>
                 <span data-i18n="merch.product.tag">PRE-ORDER</span>
               </div>
-              <img id="merch-main-img" class="merch-main-img" src="Photo/Merchandise/Product/TShirt.jpg"
-                alt="ThocKeebs Exploded Switch T-Shirt">
+              <div class="merch-gallery-track" id="merch-gallery-track">
+                <div class="merch-slide is-active" data-slide-index="0">
+                  <img id="merch-main-img" class="merch-main-img" src="Photo/Merchandise/Product/TShirt.jpg"
+                    alt="ThocKeebs Exploded Switch T-Shirt">
+                </div>
+                <div class="merch-slide" data-slide-index="1">
+                  <img id="merch-sizechart-img" class="merch-main-img" src="Photo/Merchandise/Size%20Chart.jpg"
+                    alt="ThocKeebs T-Shirt Size Chart">
+                </div>
+              </div>
+              <button type="button" class="merch-slide-nav prev" id="merch-slide-prev" aria-label="Previous slide">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="merch-slide-nav next" id="merch-slide-next" aria-label="Next slide">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+              <div class="merch-slide-dots" id="merch-slide-dots">
+                <button type="button" class="merch-slide-dot-btn active" data-slide-target="0"
+                  data-i18n="merch.slide.product">Foto Kaos</button>
+                <button type="button" class="merch-slide-dot-btn" data-slide-target="1"
+                  data-i18n="merch.slide.sizechart">Size Chart</button>
+              </div>
               <div class="merch-stage-loader" aria-hidden="true">
                 <span class="merch-stage-spinner"></span>
                 <span data-i18n="merch.product.loading">Memuat warna...</span>
@@ -2426,8 +2574,8 @@
 
       var COLORS = {
         black: { id: 'Hitam', en: 'Black', src: 'Photo/Merchandise/Product/Colors/Black.jpg' },
-        blue: { id: 'Biru', en: 'Blue', src: 'Photo/Merchandise/Product/Colors/Blue.jpg' },
-        red: { id: 'Merah', en: 'Red', src: 'Photo/Merchandise/Product/Colors/Red.jpg' },
+        blue: { id: 'Biru', en: 'Blue', src: 'Photo/Merchandise/Product/Colors/Blue.jpg?v=2' },
+        red: { id: 'Merah', en: 'Red', src: 'Photo/Merchandise/Product/Colors/Red.jpg?v=2' },
         white: { id: 'Putih', en: 'White', src: 'Photo/Merchandise/Product/Colors/White.jpg' }
       };
 
@@ -2466,9 +2614,16 @@
       var selectedColor = 'white';
       var selectedSize = 'L';
       var quantity = 1;
+      var activeSlide = 0;
 
       var mainImg = document.getElementById('merch-main-img');
+      var sizeChartImg = document.getElementById('merch-sizechart-img');
       var stageEl = document.getElementById('merch-gallery-stage');
+      var trackEl = document.getElementById('merch-gallery-track');
+      var slides = document.querySelectorAll('.merch-slide');
+      var slideDots = document.querySelectorAll('[data-slide-target]');
+      var slidePrevBtn = document.getElementById('merch-slide-prev');
+      var slideNextBtn = document.getElementById('merch-slide-next');
       var colorControls = document.querySelectorAll('[data-color-select]');
       var sizeBtns = document.querySelectorAll('[data-size]');
       var qtyMinus = document.getElementById('merch-qty-minus');
@@ -2540,6 +2695,29 @@
         Object.keys(COLORS).forEach(function (key) {
           preloadColorImage(COLORS[key].src);
         });
+        if (sizeChartImg) preloadColorImage(sizeChartImg.getAttribute('src'));
+      }
+
+      function getActiveImg() {
+        var activeEl = slides[activeSlide];
+        return activeEl ? activeEl.querySelector('.merch-main-img') : mainImg;
+      }
+
+      function goToSlide(index) {
+        if (!trackEl || !slides.length) return;
+        var count = slides.length;
+        activeSlide = ((index % count) + count) % count;
+        trackEl.style.transform = 'translateX(-' + (activeSlide * 100) + '%)';
+        slides.forEach(function (s, idx) {
+          s.classList.toggle('is-active', idx === activeSlide);
+        });
+        slideDots.forEach(function (dot) {
+          var t = parseInt(dot.getAttribute('data-slide-target'), 10);
+          dot.classList.toggle('active', t === activeSlide);
+        });
+        if (stageEl) stageEl.classList.remove('is-touch-zoomed');
+        var curImg = getActiveImg();
+        if (curImg) curImg.style.transformOrigin = 'center center';
       }
 
       if (document.readyState === 'complete') {
@@ -2553,6 +2731,9 @@
       function selectColor(colorKey, updateThumb) {
         if (!COLORS[colorKey]) return;
         selectedColor = colorKey;
+        if (updateThumb && activeSlide !== 0) {
+          goToSlide(0);
+        }
 
         colorControls.forEach(function (el) {
           if (el.getAttribute('data-color-select') === colorKey) {
@@ -2649,30 +2830,99 @@
         });
       }
 
-      // Interactive Hover Zoom (tracks cursor coordinates over thumbnail)
-      if (stageEl && mainImg) {
+      // Slide Controls, Swipe & Interactive Hover Zoom (tracks cursor over active slide)
+      if (slidePrevBtn) {
+        slidePrevBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          goToSlide(activeSlide - 1);
+        });
+      }
+      if (slideNextBtn) {
+        slideNextBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          goToSlide(activeSlide + 1);
+        });
+      }
+      slideDots.forEach(function (dot) {
+        dot.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var targetIdx = parseInt(dot.getAttribute('data-slide-target'), 10);
+          if (!isNaN(targetIdx)) goToSlide(targetIdx);
+        });
+      });
+
+      if (stageEl) {
+        var controlEls = stageEl.querySelectorAll('.merch-slide-nav, .merch-slide-dots');
+        controlEls.forEach(function (ctrl) {
+          ctrl.addEventListener('mouseenter', function () { stageEl.classList.add('is-controls-hover'); });
+          ctrl.addEventListener('mouseleave', function () { stageEl.classList.remove('is-controls-hover'); });
+        });
+
+        stageEl.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') goToSlide(activeSlide - 1);
+          else if (e.key === 'ArrowRight') goToSlide(activeSlide + 1);
+        });
+
         stageEl.addEventListener('mousemove', function (e) {
+          var activeImg = getActiveImg();
+          if (!activeImg) return;
           var rect = stageEl.getBoundingClientRect();
           if (!rect.width || !rect.height) return;
           var x = ((e.clientX - rect.left) / rect.width) * 100;
           var y = ((e.clientY - rect.top) / rect.height) * 100;
           x = Math.max(0, Math.min(100, x));
           y = Math.max(0, Math.min(100, y));
-          mainImg.style.transformOrigin = x.toFixed(1) + '% ' + y.toFixed(1) + '%';
+          activeImg.style.transformOrigin = x.toFixed(1) + '% ' + y.toFixed(1) + '%';
         });
 
         stageEl.addEventListener('mouseleave', function () {
-          mainImg.style.transformOrigin = 'center center';
+          stageEl.classList.remove('is-controls-hover');
+          var activeImg = getActiveImg();
+          if (activeImg) activeImg.style.transformOrigin = 'center center';
         });
+
+        // Horizontal swipe gesture for mobile/tablet + drag for desktop pointer
+        var swipeStartX = 0;
+        var swipeStartY = 0;
+        var swipeTracking = false;
+        var didSwipe = false;
+
+        stageEl.addEventListener('touchstart', function (e) {
+          if (e.touches && e.touches.length === 1 && !stageEl.classList.contains('is-touch-zoomed')) {
+            swipeStartX = e.touches[0].clientX;
+            swipeStartY = e.touches[0].clientY;
+            swipeTracking = true;
+            didSwipe = false;
+          }
+        }, { passive: true });
+
+        stageEl.addEventListener('touchend', function (e) {
+          if (!swipeTracking || !e.changedTouches || !e.changedTouches.length) return;
+          swipeTracking = false;
+          var dx = e.changedTouches[0].clientX - swipeStartX;
+          var dy = e.changedTouches[0].clientY - swipeStartY;
+          if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            didSwipe = true;
+            goToSlide(dx < 0 ? activeSlide + 1 : activeSlide - 1);
+          }
+        }, { passive: true });
 
         // Touch toggle zoom on mobile/tablet
         stageEl.addEventListener('click', function (e) {
+          if (didSwipe) {
+            didSwipe = false;
+            return;
+          }
+          if (e.target && e.target.closest && e.target.closest('.merch-slide-nav, .merch-slide-dots')) {
+            return;
+          }
           if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
+            var activeImg = getActiveImg();
             var rect = stageEl.getBoundingClientRect();
-            if (e.clientX && e.clientY && rect.width && rect.height) {
+            if (activeImg && e.clientX && e.clientY && rect.width && rect.height) {
               var x = ((e.clientX - rect.left) / rect.width) * 100;
               var y = ((e.clientY - rect.top) / rect.height) * 100;
-              mainImg.style.transformOrigin = Math.max(0, Math.min(100, x)).toFixed(1) + '% ' + Math.max(0, Math.min(100, y)).toFixed(1) + '%';
+              activeImg.style.transformOrigin = Math.max(0, Math.min(100, x)).toFixed(1) + '% ' + Math.max(0, Math.min(100, y)).toFixed(1) + '%';
             }
             stageEl.classList.toggle('is-touch-zoomed');
           }

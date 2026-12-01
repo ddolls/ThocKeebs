@@ -501,6 +501,8 @@
     'merch.product.zoomhint': { en: 'Hover to zoom', id: 'Arahkan kursor untuk zoom' },
     'merch.product.zoomhintMobile': { en: 'Tap photo to zoom', id: 'Tap foto untuk zoom' },
     'merch.product.loading': { en: 'Loading color...', id: 'Memuat warna...' },
+    'merch.slide.product': { en: 'T-Shirt', id: 'Foto Kaos' },
+    'merch.slide.sizechart': { en: 'Size Chart', id: 'Size Chart' },
     'merch.product.title': { en: 'ThocKeebs Exploded Switch T-Shirt', id: 'ThocKeebs Exploded Switch T-Shirt' },
     'merch.product.promoTag': { en: 'PRE-ORDER PRICE', id: 'HARGA PRE-ORDER' },
     'merch.product.desc': {
