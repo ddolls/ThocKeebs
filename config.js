@@ -58,7 +58,7 @@ const THOC_CONFIG = {
   // Konfigurasi Merchandise Pre-Order
   merchandise: {
     tshirtName: "ThocKeebs Exploded Switch T-Shirt",
-    defaultThumbnail: "Photo/Merchandise/Product/TShirt.jpg",
+    defaultThumbnail: "Photo/Merchandise/Product/TShirt.jpg?v=2",
     sizeChartImage: "Photo/Merchandise/Size%20Chart.jpg",
     normalPrice: 120000,
     preorderPrice: 100000,
@@ -68,10 +68,10 @@ const THOC_CONFIG = {
     },
     isPreorder: true,
     colors: [
-      { key: "black", nameId: "Hitam", nameEn: "Black", hex: "#141416", image: "Photo/Merchandise/Product/Colors/Black.jpg" },
+      { key: "black", nameId: "Hitam", nameEn: "Black", hex: "#141416", image: "Photo/Merchandise/Product/Colors/Black.jpg?v=2" },
       { key: "blue",  nameId: "Biru",  nameEn: "Blue",  hex: "#0d1b8c", image: "Photo/Merchandise/Product/Colors/Blue.jpg?v=2" },
       { key: "red",   nameId: "Merah", nameEn: "Red",   hex: "#a80d0d", image: "Photo/Merchandise/Product/Colors/Red.jpg?v=2" },
-      { key: "white", nameId: "Putih", nameEn: "White", hex: "#f4f4f5", image: "Photo/Merchandise/Product/Colors/White.jpg" }
+      { key: "white", nameId: "Putih", nameEn: "White", hex: "#f4f4f5", image: "Photo/Merchandise/Product/Colors/White.jpg?v=2" }
     ]
   },
 
